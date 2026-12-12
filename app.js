@@ -20,7 +20,8 @@
 
   // DOM 引用
   const els = {
-    stageSvg: document.getElementById("stage-svg"),
+    sceneSvg: document.getElementById("scene-svg"),
+    charSvg: document.getElementById("char-svg"),
     characterRoot: document.getElementById("character-root"),
     skinStop1: document.getElementById("skin-stop-1"),
     skinStop2: document.getElementById("skin-stop-2"),
@@ -425,41 +426,55 @@
     showToast("🎲 叮咚！随机新造型！");
   }
 
-  // 拍照留念（把完整 SVG 含捏脸与新场景渲染到 Canvas 生成可保存 PNG）
+  // 拍照留念（将底层场景 SVG 与顶层人物 SVG 合成到 Canvas 生成可保存 PNG）
+  function svgToImage(svgEl, width, height) {
+    return new Promise((resolve, reject) => {
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute("width", String(width));
+      clone.setAttribute("height", String(height));
+      const svgStr = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = (err) => {
+        URL.revokeObjectURL(url);
+        reject(err);
+      };
+      img.src = url;
+    });
+  }
+
   function takeSnapshot() {
     playShutter();
     els.layerEffects.innerHTML = "";
-    const svgClone = els.stageSvg.cloneNode(true);
-    svgClone.setAttribute("width", "640");
-    svgClone.setAttribute("height", "920");
-    const serializer = new XMLSerializer();
-    const svgStr = serializer.serializeToString(svgClone);
-    const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
+    Promise.all([
+      svgToImage(els.sceneSvg, 640, 920),
+      svgToImage(els.charSvg, 560, 840)
+    ])
+      .then(([sceneImg, charImg]) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 920;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff0f7";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(sceneImg, 0, 0, 640, 920);
+        ctx.drawImage(charImg, 40, 48, 560, 840);
 
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 640;
-      canvas.height = 920;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#fff0f7";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-
-      const dataUrl = canvas.toDataURL("image/png");
-      els.photoPreview.src = dataUrl;
-      els.btnDownloadPhoto.href = dataUrl;
-      const sceneName = D.SCENES[state.sceneIndex].name;
-      els.photoCaption.textContent = `✨ 小公主换装屋 · ${sceneName} ✨`;
-      els.photoModal.classList.remove("hidden");
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      showToast("拍照遇到小问题，请再试一次哦");
-    };
-    img.src = url;
+        const dataUrl = canvas.toDataURL("image/png");
+        els.photoPreview.src = dataUrl;
+        els.btnDownloadPhoto.href = dataUrl;
+        const sceneName = D.SCENES[state.sceneIndex].name;
+        els.photoCaption.textContent = `✨ 小公主换装屋 · ${sceneName} ✨`;
+        els.photoModal.classList.remove("hidden");
+      })
+      .catch(() => {
+        showToast("拍照遇到小问题，请再试一次哦");
+      });
   }
 
   // 事件绑定
