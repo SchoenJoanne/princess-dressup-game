@@ -213,6 +213,58 @@ window.GAME_DATA = (() => {
         <text x="248" y="424" font-size="20">🌺</text>
         <text x="278" y="404" font-size="22">🌷</text>
       `
+    },
+    {
+      id: "bloom-garden",
+      name: "繁花花园",
+      icon: "💐",
+      svg: `
+        <rect width="320" height="460" fill="url(#sky-bloom)" />
+        <!-- 暖阳与白云 -->
+        <circle cx="58" cy="56" r="24" fill="#fde047" />
+        <circle cx="58" cy="56" r="34" fill="#fde047" opacity="0.28" />
+        <g fill="#ffffff" opacity="0.92">
+          <circle cx="218" cy="54" r="16" /><circle cx="240" cy="48" r="21" /><circle cx="262" cy="56" r="15" />
+        </g>
+        <!-- 爬满鲜花的大拱门 -->
+        <path d="M 14 364 A 146 196 0 0 1 306 364" fill="none" stroke="#4ade80" stroke-width="14" opacity="0.85" />
+        <text x="10" y="290" font-size="22">🌹</text>
+        <text x="22" y="232" font-size="22">🌸</text>
+        <text x="52" y="182" font-size="22">🌺</text>
+        <text x="98" y="150" font-size="22">🌼</text>
+        <text x="150" y="140" font-size="24">🌷</text>
+        <text x="202" y="150" font-size="22">🌸</text>
+        <text x="246" y="182" font-size="22">🌹</text>
+        <text x="274" y="232" font-size="22">🌻</text>
+        <text x="286" y="290" font-size="22">🌺</text>
+        <!-- 翩翩蝴蝶与蜜蜂 -->
+        <text x="64" y="122" font-size="20">🦋</text>
+        <text x="234" y="114" font-size="18">🦋</text>
+        <text x="274" y="150" font-size="16">🐝</text>
+        <!-- 丰茂花海草坪 -->
+        <path d="M 0 344 Q 80 326 160 342 T 320 340 L 320 460 L 0 460 Z" fill="#4ade80" />
+        <path d="M 0 374 Q 160 356 320 374 L 320 460 L 0 460 Z" fill="#86efac" />
+        <!-- 两侧密密麻麻的鲜花花丛（矢量花朵+丰富花朵群） -->
+        <g>
+          <circle cx="26" cy="364" r="18" fill="#22c55e" /><circle cx="52" cy="370" r="16" fill="#22c55e" />
+          <circle cx="268" cy="366" r="18" fill="#22c55e" /><circle cx="294" cy="362" r="18" fill="#22c55e" />
+        </g>
+        <text x="6" y="376" font-size="22">🌷</text>
+        <text x="34" y="388" font-size="22">🌸</text>
+        <text x="62" y="376" font-size="20">🌼</text>
+        <text x="18" y="414" font-size="24">🌻</text>
+        <text x="52" y="424" font-size="22">🌹</text>
+        <text x="86" y="438" font-size="20">🌺</text>
+        <text x="6" y="446" font-size="20">💐</text>
+        <text x="128" y="444" font-size="19">🌼</text>
+        <text x="166" y="446" font-size="19">🌸</text>
+        <text x="204" y="440" font-size="20">🌷</text>
+        <text x="238" y="426" font-size="22">🌺</text>
+        <text x="270" y="416" font-size="24">🌻</text>
+        <text x="248" y="382" font-size="20">🌹</text>
+        <text x="278" y="386" font-size="22">🌸</text>
+        <text x="292" y="446" font-size="20">💐</text>
+      `
     }
   ];
 
@@ -522,6 +574,19 @@ window.GAME_DATA = (() => {
       name: "贝壳珍珠冠",
       svg: `<path d="M 118 54 Q 150 38 182 54" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" /><text x="139" y="48" font-size="22">🐚</text><circle cx="122" cy="50" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" /><circle cx="178" cy="50" r="4.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />`,
       thumb: `<text x="20" y="40" font-size="26">🐚</text>`
+    },
+    {
+      id: "swim-goggles",
+      name: "粉色泳镜",
+      svg: `
+        <path d="M 102 68 Q 150 54 198 68" fill="none" stroke="#ff6b9d" stroke-width="5" stroke-linecap="round" />
+        <ellipse cx="130" cy="64" rx="16" ry="11" fill="#7dd3fc" stroke="#ff4785" stroke-width="3.2" opacity="0.92" />
+        <ellipse cx="170" cy="64" rx="16" ry="11" fill="#7dd3fc" stroke="#ff4785" stroke-width="3.2" opacity="0.92" />
+        <line x1="146" y1="64" x2="154" y2="64" stroke="#ff4785" stroke-width="3.5" />
+        <line x1="123" y1="60" x2="132" y2="60" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="163" y1="60" x2="172" y2="60" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+      `,
+      thumb: `<ellipse cx="21" cy="32" rx="11" ry="8" fill="#7dd3fc" stroke="#ff4785" stroke-width="2.5" /><ellipse cx="43" cy="32" rx="11" ry="8" fill="#7dd3fc" stroke="#ff4785" stroke-width="2.5" /><line x1="32" y1="32" x2="32" y2="32" stroke="#ff4785" stroke-width="3" />`
     }
   ];
 
@@ -731,11 +796,39 @@ window.GAME_DATA = (() => {
         <circle cx="122" cy="284" r="7" fill="#ff6b9d" /><circle cx="150" cy="304" r="7" fill="#38bdf8" /><circle cx="178" cy="284" r="7" fill="#a78bfa" />
       `,
       thumb: `<path d="M 22 12 L 42 12 L 54 50 Q 32 54 10 50 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2.2" /><circle cx="32" cy="38" r="4" fill="#ff6b9d" />`
+    },
+    {
+      id: "beach-swimsuit",
+      name: "荷叶甜美泳衣",
+      svg: `
+        <!-- 珊瑚粉荷叶边连体泳衣 -->
+        <line x1="128" y1="164" x2="128" y2="180" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+        <line x1="172" y1="164" x2="172" y2="180" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+        <path d="M 122 180 Q 150 188 178 180 L 184 268 Q 168 286 150 282 Q 132 286 116 268 Z" fill="#ff6b9d" stroke="#be123c" stroke-width="2.5" stroke-linejoin="round" />
+        <!-- 蓝白波浪条纹 -->
+        <path d="M 120 218 Q 135 212 150 218 T 180 218" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+        <path d="M 118 236 Q 134 230 150 236 T 182 236" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" />
+        <!-- 腰间可爱小荷叶裙边 -->
+        <path d="M 114 252 Q 126 266 138 256 Q 150 268 162 256 Q 174 266 186 252 L 184 268 Q 150 280 116 268 Z" fill="#ff8fb8" stroke="#be123c" stroke-width="2.2" />
+        <!-- 胸前小海星 -->
+        <text x="140" y="206" font-size="16">⭐</text>
+      `,
+      thumb: `<path d="M 20 14 Q 32 20 44 14 L 48 48 Q 38 54 32 50 Q 26 54 16 48 Z" fill="#ff6b9d" stroke="#be123c" stroke-width="2.2" /><line x1="20" y1="30" x2="44" y2="30" stroke="#fff" stroke-width="3" /><text x="25" y="27" font-size="12">⭐</text>`
     }
   ];
 
-  // 8 种鞋子
+  // 9 种鞋子（含光脚/不穿鞋选项！）
   const SHOES = [
+    {
+      id: "none",
+      name: "光脚不穿鞋",
+      svg: `
+        <!-- 可爱的小光脚 -->
+        <ellipse cx="130" cy="385" rx="13" ry="7" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.2" />
+        <ellipse cx="170" cy="385" rx="13" ry="7" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.2" />
+      `,
+      thumb: `<circle cx="32" cy="30" r="16" fill="none" stroke="#f0a6c4" stroke-width="2.5" stroke-dasharray="4 4" /><text x="20" y="38" font-size="22">🦶</text>`
+    },
     {
       id: "sketch-tights",
       name: "原图黑打底鞋",
@@ -1007,6 +1100,15 @@ window.GAME_DATA = (() => {
       outfit: { hair: "wavy", headwear: "straw-hat", dress: "beach-dress", top: null, bottom: null, shoes: "beach-sandals", handheld: "beach-ring", bag: "none" }
     },
     {
+      id: "set-swimsuit",
+      name: "沙滩泳装",
+      icon: "🏊",
+      scene: "beach",
+      pose: "swim",
+      hairColor: "peach",
+      outfit: { hair: "high-ponytail", headwear: "swim-goggles", dress: "beach-swimsuit", top: null, bottom: null, shoes: "none", handheld: "beach-ring", bag: "none" }
+    },
+    {
       id: "set-ballroom",
       name: "梦幻舞会",
       icon: "👸",
@@ -1034,7 +1136,7 @@ window.GAME_DATA = (() => {
       id: "set-fairy",
       name: "花仙子",
       icon: "🧚",
-      scene: "forest",
+      scene: "bloom-garden",
       hairColor: "mint",
       outfit: { hair: "wavy", headwear: "flower-wreath", dress: "fairy-dress", top: null, bottom: null, shoes: "fairy-shoes", handheld: "flower-wand", bag: "none" }
     },
@@ -1176,6 +1278,54 @@ window.GAME_DATA = (() => {
       leftHand: [238, 131],
       rightPath: "M 124 176 Q 88 188 72 158",
       rightHand: [70, 155]
+    },
+    {
+      id: "sleep",
+      name: "呼呼大睡",
+      icon: "😴",
+      body: "rotate(-10 150 280) translate(4 12)",
+      head: "rotate(-14 150 152)",
+      leftPath: "M 176 176 Q 198 164 188 134",
+      leftHand: [186, 131],
+      rightPath: "M 124 176 Q 100 182 118 148",
+      rightHand: [120, 145],
+      animClass: "pose-sleep-anim",
+      sleepFace: true,
+      hideBag: true,
+      hideHandheld: true,
+      fxSvg: `
+        <!-- 呼噜鼻涕泡 -->
+        <circle cx="164" cy="122" r="10" fill="#bae6fd" stroke="#38bdf8" stroke-width="2" opacity="0.88" class="snore-bubble" />
+        <circle cx="161" cy="119" r="3" fill="#ffffff" class="snore-bubble" />
+        <!-- 飘动 Zzz 打呼噜动画 -->
+        <text x="196" y="72" font-size="24" class="snore-z">Z</text>
+        <text x="218" y="48" font-size="19" class="snore-z snore-z-2">z</text>
+        <text x="236" y="30" font-size="15" class="snore-z snore-z-3">z</text>
+      `
+    },
+    {
+      id: "swim",
+      name: "快乐游泳",
+      icon: "🏊",
+      body: "rotate(-20 150 230) translate(0 -6)",
+      head: "rotate(14 150 152)",
+      leftPath: "M 176 176 Q 214 148 238 112",
+      leftHand: [240, 108],
+      rightPath: "M 124 176 Q 82 198 62 174",
+      rightHand: [59, 171],
+      animClass: "pose-swim-anim",
+      hideBag: true,
+      fxSvg: `
+        <!-- 蔚蓝水波与晶莹水花 -->
+        <g class="swim-wave">
+          <path d="M 46 312 Q 86 296 126 312 T 206 312 T 264 312" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" opacity="0.82" />
+          <path d="M 60 336 Q 100 322 140 336 T 220 336 T 260 336" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" opacity="0.78" />
+          <circle cx="64" cy="276" r="4.5" fill="#bae6fd" />
+          <circle cx="242" cy="264" r="5" fill="#bae6fd" />
+          <circle cx="256" cy="284" r="3.5" fill="#ffffff" />
+          <circle cx="52" cy="292" r="3.5" fill="#ffffff" />
+        </g>
+      `
     }
   ];
 

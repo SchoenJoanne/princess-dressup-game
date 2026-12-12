@@ -195,9 +195,71 @@ html, body {
   animation: blink 4.8s infinite;
 }
 
+.eyes-group.no-blink {
+  animation: none;
+}
+
 @keyframes blink {
   0%, 92%, 100% { transform: scaleY(1); }
   95% { transform: scaleY(0.1); }
+}
+
+/* 睡觉打呼噜动画：Zzz 漂浮 + 呼噜泡伸缩 + 呼吸起伏 */
+.snore-z {
+  font-weight: 900;
+  fill: #6366f1;
+  stroke: #ffffff;
+  stroke-width: 2.5px;
+  paint-order: stroke;
+  animation: snoreFloat 2.4s ease-in-out infinite;
+}
+.snore-z-2 { animation-delay: 0.7s; }
+.snore-z-3 { animation-delay: 1.4s; }
+
+@keyframes snoreFloat {
+  0%   { opacity: 0; transform: translate(0, 8px) scale(0.6); }
+  25%  { opacity: 1; }
+  80%  { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(18px, -36px) scale(1.2); }
+}
+
+.snore-bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bubblePulse 2s ease-in-out infinite;
+}
+
+@keyframes bubblePulse {
+  0%, 100% { transform: scale(0.75); opacity: 0.8; }
+  50% { transform: scale(1.22); opacity: 0.95; }
+}
+
+/* 游泳轻盈漂浮 + 水花动画 */
+#character-root.pose-swim-anim {
+  animation: swimFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes swimFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+#character-root.pose-sleep-anim {
+  animation: sleepBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes sleepBreathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.985); }
+}
+
+.swim-wave {
+  animation: waveDrift 1.8s ease-in-out infinite;
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(-4px); opacity: 0.85; }
+  50% { transform: translateX(6px); opacity: 1; }
 }
 
 /* 气泡提示 */

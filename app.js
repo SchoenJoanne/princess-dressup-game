@@ -43,6 +43,7 @@
     layerShoes: document.getElementById("layer-shoes"),
     layerBag: document.getElementById("layer-bag"),
     layerHandheld: document.getElementById("layer-handheld"),
+    layerPoseFx: document.getElementById("layer-pose-fx"),
     layerEffects: document.getElementById("layer-effects"),
     categoryTabs: document.getElementById("category-tabs"),
     wardrobeList: document.getElementById("wardrobe-list"),
@@ -114,6 +115,18 @@
   function playShutter() {
     playTone(1200, 0.05, "square", 0, 0.06);
     playTone(750, 0.08, "triangle", 0.05, 0.08);
+  }
+
+  function playSnore() {
+    playTone(220, 0.28, "sine", 0, 0.09);
+    playTone(185, 0.34, "sine", 0.26, 0.08);
+    playTone(240, 0.26, "sine", 0.62, 0.07);
+  }
+
+  function playSplash() {
+    [440, 554, 659, 880, 988].forEach((f, i) => {
+      playTone(f, 0.11, "sine", i * 0.045, 0.1);
+    });
   }
 
   // 气泡提示
@@ -197,13 +210,24 @@
     els.skinStop1.setAttribute("stop-color", skin.top);
     els.skinStop2.setAttribute("stop-color", skin.bottom);
 
-    // 眼睛、眉毛、嘴巴
+    // 眼睛、眉毛、嘴巴（睡觉动作时自动闭眼呼呼大睡）
+    const pose = findById(D.POSES, state.pose) || D.POSES[0];
     const eyes = findById(D.EYES, state.face.eyes) || D.EYES[0];
     const brows = findById(D.BROWS, state.face.brows) || D.BROWS[0];
     const mouth = findById(D.MOUTHS, state.face.mouth) || D.MOUTHS[0];
-    els.layerEyes.innerHTML = eyes.svg;
+    if (pose.sleepFace) {
+      els.layerEyes.classList.add("no-blink");
+      els.layerEyes.innerHTML = `
+        <path d="M 116 102 Q 128 112 140 102" fill="none" stroke="#3a2632" stroke-width="3.2" stroke-linecap="round" />
+        <path d="M 160 102 Q 172 112 184 102" fill="none" stroke="#3a2632" stroke-width="3.2" stroke-linecap="round" />
+      `;
+      els.layerMouth.innerHTML = `<ellipse cx="150" cy="126" rx="5.5" ry="6.5" fill="#ff7597" stroke="#4a3340" stroke-width="2.2" />`;
+    } else {
+      els.layerEyes.classList.remove("no-blink");
+      els.layerEyes.innerHTML = eyes.svg;
+      els.layerMouth.innerHTML = mouth.svg;
+    }
     els.layerBrows.innerHTML = brows.svg;
-    els.layerMouth.innerHTML = mouth.svg;
 
     // 发型 + 发色
     const o = state.outfit;
@@ -237,7 +261,6 @@
     els.layerHandheld.innerHTML = handheld ? handheld.svg : "";
 
     // 应用动作（Pose）：动态绘制真实左右手臂路径，并让玩偶和包包精准跟随手部坐标
-    const pose = findById(D.POSES, state.pose) || D.POSES[0];
     const setTf = (el, val) => {
       if (val) el.setAttribute("transform", val);
       else el.removeAttribute("transform");
@@ -254,14 +277,24 @@
     els.armLeftShape.innerHTML = buildArmSvg(pose.leftPath, pose.leftHand, pose.hideHands);
     els.armRightShape.innerHTML = buildArmSvg(pose.rightPath, pose.rightHand, pose.hideHands);
 
-    if (pose.hideHands) {
+    const [lx, ly] = pose.leftHand;
+    const [rx, ry] = pose.rightHand;
+    if (pose.hideHands || pose.hideHandheld) {
       els.layerHandheld.innerHTML = "";
+    } else {
+      setTf(els.layerHandheld, `translate(${lx - 235} ${ly - 129})`);
+    }
+    if (pose.hideHands || pose.hideBag) {
       els.layerBag.innerHTML = "";
     } else {
-      const [lx, ly] = pose.leftHand;
-      const [rx, ry] = pose.rightHand;
-      setTf(els.layerHandheld, `translate(${lx - 235} ${ly - 129})`);
       setTf(els.layerBag, `translate(${rx - 74} ${ry - 229})`);
+    }
+
+    // 动作专属特效（打呼噜 Zzz/呼噜泡、游泳水花等）与持续微动画
+    els.layerPoseFx.innerHTML = pose.fxSvg || "";
+    els.characterRoot.classList.remove("pose-sleep-anim", "pose-swim-anim");
+    if (pose.animClass) {
+      els.characterRoot.classList.add(pose.animClass);
     }
   }
 
@@ -409,8 +442,9 @@
     if (resetFace) {
       state.face = { ...DEFAULT_FACE };
       state.pose = "classic";
-    } else if (s.hairColor) {
-      state.face.hairColor = s.hairColor;
+    } else {
+      if (s.hairColor) state.face.hairColor = s.hairColor;
+      if (s.pose) state.pose = s.pose;
     }
     const sceneIdx = D.SCENES.findIndex((sc) => sc.id === s.scene);
     if (sceneIdx >= 0) state.sceneIndex = sceneIdx;
@@ -558,9 +592,17 @@
       const p = findById(D.POSES, id);
       renderStage();
       renderWardrobeList();
-      triggerBounceAndSparkles();
-      playPop();
-      if (p) showToast(`${p.icon} 摆出「${p.name}」动作！`);
+      if (id === "sleep") {
+        playSnore();
+        showToast("😴 呼噜噜…睡得好香呀！");
+      } else if (id === "swim") {
+        playSplash();
+        showToast("🏊 扑通！一起去游泳吧！");
+      } else {
+        triggerBounceAndSparkles();
+        playPop();
+        if (p) showToast(`${p.icon} 摆出「${p.name}」动作！`);
+      }
     } else {
       applyItem(type, id);
     }
