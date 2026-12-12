@@ -1064,8 +1064,67 @@ window.GAME_DATA = (() => {
     }
   ];
 
+  // 6 种可爱动作（Pose）
+  const POSES = [
+    {
+      id: "classic",
+      name: "原图经典",
+      icon: "🖍️",
+      body: "",
+      head: "",
+      armLeft: "",
+      armRight: ""
+    },
+    {
+      id: "cheer",
+      name: "开心欢呼",
+      icon: "🙌",
+      body: "translate(0 -10)",
+      head: "rotate(5 150 152)",
+      armLeft: "rotate(-14 176 176)",
+      armRight: "rotate(78 124 176)"
+    },
+    {
+      id: "wave",
+      name: "挥手你好",
+      icon: "👋",
+      body: "",
+      head: "rotate(-10 150 152)",
+      armLeft: "rotate(-16 176 176)",
+      armRight: "rotate(-12 124 176)"
+    },
+    {
+      id: "princess",
+      name: "优雅公主",
+      icon: "👸",
+      body: "rotate(-4 150 380)",
+      head: "rotate(8 150 152)",
+      armLeft: "rotate(22 176 176)",
+      armRight: "rotate(-22 124 176)"
+    },
+    {
+      id: "dance",
+      name: "快乐舞步",
+      icon: "💃",
+      body: "rotate(6 150 380) translate(0 -6)",
+      head: "rotate(-9 150 152)",
+      armLeft: "rotate(-10 176 176)",
+      armRight: "rotate(52 124 176)"
+    },
+    {
+      id: "curtsy",
+      name: "乖巧问好",
+      icon: "🎀",
+      body: "translate(0 8)",
+      head: "rotate(9 150 152)",
+      armLeft: "rotate(34 176 176)",
+      armRight: "rotate(-16 124 176)"
+    }
+  ];
+
   const CATEGORIES = [
     { id: "sets", label: "套装", icon: "✨" },
+    { id: "pose", label: "动作", icon: "💃" },
     { id: "face", label: "捏脸", icon: "🎨" },
     { id: "dress", label: "礼服", icon: "👗" },
     { id: "top", label: "上衣", icon: "👕" },
@@ -1093,6 +1152,7 @@ window.GAME_DATA = (() => {
     HANDHELD,
     BAGS,
     SETS,
+    POSES,
     CATEGORIES
   };
 })();

@@ -9,11 +9,12 @@
     brows: "natural"
   };
 
-  // 当前装扮与捏脸状态（默认致敬原图经典款！）
+  // 当前装扮、捏脸与动作状态（默认致敬原图经典款！）
   const state = {
     sceneIndex: 0,
     activeCategory: "sets",
     soundEnabled: true,
+    pose: "classic",
     face: { ...DEFAULT_FACE },
     outfit: { ...D.SETS[0].outfit }
   };
@@ -23,6 +24,10 @@
     sceneSvg: document.getElementById("scene-svg"),
     charSvg: document.getElementById("char-svg"),
     characterRoot: document.getElementById("character-root"),
+    poseBody: document.getElementById("pose-body"),
+    poseHead: document.getElementById("pose-head"),
+    poseArmLeft: document.getElementById("pose-arm-left"),
+    poseArmRight: document.getElementById("pose-arm-right"),
     skinStop1: document.getElementById("skin-stop-1"),
     skinStop2: document.getElementById("skin-stop-2"),
     layerScene: document.getElementById("layer-scene"),
@@ -230,6 +235,18 @@
 
     const handheld = findById(D.HANDHELD, o.handheld);
     els.layerHandheld.innerHTML = handheld ? handheld.svg : "";
+
+    // 应用动作（Pose）：通过 SVG transform 属性直接联动身体、头部（含后发）、左右手臂（含玩偶和包包），拍照导出自动保留
+    const pose = findById(D.POSES, state.pose) || D.POSES[0];
+    const setTf = (el, val) => {
+      if (val) el.setAttribute("transform", val);
+      else el.removeAttribute("transform");
+    };
+    setTf(els.poseBody, pose.body);
+    setTf(els.poseHead, pose.head);
+    setTf(els.layerBackHair, pose.head);
+    setTf(els.poseArmLeft, pose.armLeft);
+    setTf(els.poseArmRight, pose.armRight);
   }
 
   // 渲染分类标签
@@ -317,6 +334,19 @@
       return;
     }
 
+    if (cat === "pose") {
+      els.wardrobeList.innerHTML = D.POSES.map((p) => {
+        const selected = state.pose === p.id ? "selected" : "";
+        return `
+          <button class="item-card ${selected}" data-type="pose" data-id="${p.id}" type="button">
+            <div class="item-thumb" style="font-size:36px;">${p.icon}</div>
+            <div class="item-name">${p.name}</div>
+          </button>
+        `;
+      }).join("");
+      return;
+    }
+
     if (cat === "sets") {
       els.wardrobeList.innerHTML = D.SETS.map((s) => {
         const selected = isSetActive(s) ? "selected" : "";
@@ -362,6 +392,7 @@
     state.outfit = { ...s.outfit };
     if (resetFace) {
       state.face = { ...DEFAULT_FACE };
+      state.pose = "classic";
     } else if (s.hairColor) {
       state.face.hairColor = s.hairColor;
     }
@@ -402,6 +433,7 @@
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
     const useDress = Math.random() < 0.45;
     state.sceneIndex = Math.floor(Math.random() * D.SCENES.length);
+    state.pose = pick(D.POSES);
     state.face = {
       skin: state.face.skin,
       hairColor: pick(D.HAIR_COLORS),
@@ -505,6 +537,14 @@
     const { type, id } = card.dataset;
     if (type === "set") {
       applySet(id, false);
+    } else if (type === "pose") {
+      state.pose = id;
+      const p = findById(D.POSES, id);
+      renderStage();
+      renderWardrobeList();
+      triggerBounceAndSparkles();
+      playPop();
+      if (p) showToast(`${p.icon} 摆出「${p.name}」动作！`);
     } else {
       applyItem(type, id);
     }

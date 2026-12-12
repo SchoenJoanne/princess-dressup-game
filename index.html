@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>✨ 小公主换装屋</title>
-  <link rel="stylesheet" href="style.css?v=20261212-3" />
+  <link rel="stylesheet" href="style.css?v=20261212-4" />
 </head>
 <body>
   <div class="app-shell">
@@ -97,67 +97,61 @@
               <!-- 脚底阴影 -->
               <ellipse cx="150" cy="398" rx="52" ry="10" fill="rgba(90, 62, 92, 0.16)" />
 
-              <!-- 1. 后发 -->
-              <g id="layer-back-hair"></g>
+              <!-- 整体身体姿态组 -->
+              <g id="pose-body">
+                <!-- 1. 后发（随头部一起摆动） -->
+                <g id="layer-back-hair"></g>
 
-              <!-- 2. 基础身体 -->
-              <g id="layer-body">
-                <rect x="139" y="148" width="22" height="22" rx="8" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                <!-- 左臂（画面右侧，高举拿小玩偶） -->
-                <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
-                <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                <circle cx="235" cy="129" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                <!-- 2. 左臂组（画面右侧，高举拿玩偶，玩偶随手臂联动） -->
+                <g id="pose-arm-left">
+                  <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
+                  <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
+                  <circle cx="235" cy="129" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <g id="layer-handheld"></g>
+                </g>
 
-                <!-- 右臂（画面左侧，开心微张） -->
-                <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
-                <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                <circle cx="74" cy="229" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                <!-- 3. 右臂组（画面左侧，包包随手臂联动） -->
+                <g id="pose-arm-right">
+                  <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
+                  <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
+                  <circle cx="74" cy="229" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <g id="layer-bag"></g>
+                </g>
 
-                <!-- 双腿 -->
-                <rect x="122" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                <rect x="158" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                <!-- 4. 双腿与躯干 -->
+                <g id="layer-body">
+                  <rect x="139" y="148" width="22" height="22" rx="8" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <rect x="122" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <rect x="158" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <path d="M 122 168 Q 150 160 178 168 L 184 268 Q 150 278 116 268 Z" fill="#fff5f8" stroke="#4a3340" stroke-width="2.5" />
+                </g>
 
-                <!-- 躯干 -->
-                <path d="M 122 168 Q 150 160 178 168 L 184 268 Q 150 278 116 268 Z" fill="#fff5f8" stroke="#4a3340" stroke-width="2.5" />
+                <!-- 5. 鞋子/袜子 -->
+                <g id="layer-shoes"></g>
 
-                <!-- 头部 -->
-                <ellipse cx="150" cy="100" rx="54" ry="50" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="3" />
-                <circle cx="96" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                <circle cx="204" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                <!-- 6. 下装 -->
+                <g id="layer-bottom"></g>
 
-                <!-- 腮红 -->
-                <ellipse cx="116" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
-                <ellipse cx="184" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
+                <!-- 7. 上衣 -->
+                <g id="layer-top"></g>
 
-                <!-- 捏脸动态层 -->
-                <g id="layer-eyes" class="eyes-group"></g>
-                <g id="layer-brows"></g>
-                <g id="layer-mouth"></g>
+                <!-- 8. 连衣裙/套装礼服 -->
+                <g id="layer-dress"></g>
+
+                <!-- 9. 头部组（脸、五官、前发、头饰一起歪头联动） -->
+                <g id="pose-head">
+                  <ellipse cx="150" cy="100" rx="54" ry="50" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="3" />
+                  <circle cx="96" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <circle cx="204" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <ellipse cx="116" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
+                  <ellipse cx="184" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
+                  <g id="layer-eyes" class="eyes-group"></g>
+                  <g id="layer-brows"></g>
+                  <g id="layer-mouth"></g>
+                  <g id="layer-front-hair"></g>
+                  <g id="layer-headwear"></g>
+                </g>
               </g>
-
-              <!-- 3. 鞋子/袜子 -->
-              <g id="layer-shoes"></g>
-
-              <!-- 4. 下装 -->
-              <g id="layer-bottom"></g>
-
-              <!-- 5. 上衣 -->
-              <g id="layer-top"></g>
-
-              <!-- 6. 连衣裙/套装礼服 -->
-              <g id="layer-dress"></g>
-
-              <!-- 7. 包包 -->
-              <g id="layer-bag"></g>
-
-              <!-- 8. 手拿玩偶/道具 -->
-              <g id="layer-handheld"></g>
-
-              <!-- 9. 前发刘海 -->
-              <g id="layer-front-hair"></g>
-
-              <!-- 10. 头饰 -->
-              <g id="layer-headwear"></g>
             </g>
 
             <!-- 撒花/星星特效层 -->
@@ -211,7 +205,7 @@
     </div>
   </div>
 
-  <script src="items.js?v=20261212-3"></script>
-  <script src="app.js?v=20261212-3"></script>
+  <script src="items.js?v=20261212-4"></script>
+  <script src="app.js?v=20261212-4"></script>
 </body>
 </html>
