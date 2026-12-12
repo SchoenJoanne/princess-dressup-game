@@ -1064,25 +1064,85 @@ window.GAME_DATA = (() => {
     }
   ];
 
-  // 6 种可爱动作（Pose）
+  // 10 种自然日常与可爱动作（Pose）：左右手臂独立绘制真实姿态，玩偶与包包精准跟随手部坐标
   const POSES = [
+    {
+      id: "relaxed",
+      name: "自然垂手",
+      icon: "🙂",
+      body: "",
+      head: "",
+      leftPath: "M 176 176 Q 192 212 196 248",
+      leftHand: [197, 251],
+      rightPath: "M 124 176 Q 108 212 104 248",
+      rightHand: [103, 251]
+    },
     {
       id: "classic",
       name: "原图经典",
       icon: "🖍️",
       body: "",
       head: "",
-      armLeft: "",
-      armRight: ""
+      leftPath: "M 176 176 Q 210 162 232 132",
+      leftHand: [235, 129],
+      rightPath: "M 124 176 Q 92 198 76 226",
+      rightHand: [74, 229]
     },
     {
-      id: "cheer",
-      name: "开心欢呼",
-      icon: "🙌",
-      body: "translate(0 -10)",
-      head: "rotate(5 150 152)",
-      armLeft: "rotate(-14 176 176)",
-      armRight: "rotate(78 124 176)"
+      id: "akimbo",
+      name: "俏皮叉腰",
+      icon: "💁",
+      body: "",
+      head: "rotate(-6 150 152)",
+      leftPath: "M 176 176 Q 218 206 186 242",
+      leftHand: [184, 243],
+      rightPath: "M 124 176 Q 82 206 114 242",
+      rightHand: [116, 243]
+    },
+    {
+      id: "model",
+      name: "模特站姿",
+      icon: "✨",
+      body: "rotate(-3 150 380)",
+      head: "rotate(8 150 152)",
+      leftPath: "M 176 176 Q 194 214 198 248",
+      leftHand: [199, 251],
+      rightPath: "M 124 176 Q 82 206 114 242",
+      rightHand: [116, 243]
+    },
+    {
+      id: "behind",
+      name: "乖巧背手",
+      icon: "🎀",
+      body: "",
+      head: "rotate(9 150 152)",
+      leftPath: "M 176 176 Q 196 210 176 242",
+      leftHand: [176, 242],
+      rightPath: "M 124 176 Q 104 210 124 242",
+      rightHand: [124, 242],
+      hideHands: true
+    },
+    {
+      id: "curtsy",
+      name: "轻轻提裙",
+      icon: "👗",
+      body: "translate(0 6)",
+      head: "rotate(7 150 152)",
+      leftPath: "M 176 176 Q 204 212 212 254",
+      leftHand: [213, 257],
+      rightPath: "M 124 176 Q 96 212 88 254",
+      rightHand: [87, 257]
+    },
+    {
+      id: "hug",
+      name: "胸前抱抱",
+      icon: "🤗",
+      body: "",
+      head: "rotate(-5 150 152)",
+      leftPath: "M 176 176 Q 202 210 166 220",
+      leftHand: [163, 220],
+      rightPath: "M 124 176 Q 98 210 134 220",
+      rightHand: [137, 220]
     },
     {
       id: "wave",
@@ -1090,17 +1150,21 @@ window.GAME_DATA = (() => {
       icon: "👋",
       body: "",
       head: "rotate(-10 150 152)",
-      armLeft: "rotate(-16 176 176)",
-      armRight: "rotate(-12 124 176)"
+      leftPath: "M 176 176 Q 214 156 234 118",
+      leftHand: [236, 115],
+      rightPath: "M 124 176 Q 108 212 104 248",
+      rightHand: [103, 251]
     },
     {
-      id: "princess",
-      name: "优雅公主",
-      icon: "👸",
-      body: "rotate(-4 150 380)",
-      head: "rotate(8 150 152)",
-      armLeft: "rotate(22 176 176)",
-      armRight: "rotate(-22 124 176)"
+      id: "cheer",
+      name: "开心欢呼",
+      icon: "🙌",
+      body: "translate(0 -10)",
+      head: "rotate(4 150 152)",
+      leftPath: "M 176 176 Q 212 150 232 114",
+      leftHand: [234, 110],
+      rightPath: "M 124 176 Q 88 150 68 114",
+      rightHand: [66, 110]
     },
     {
       id: "dance",
@@ -1108,17 +1172,10 @@ window.GAME_DATA = (() => {
       icon: "💃",
       body: "rotate(6 150 380) translate(0 -6)",
       head: "rotate(-9 150 152)",
-      armLeft: "rotate(-10 176 176)",
-      armRight: "rotate(52 124 176)"
-    },
-    {
-      id: "curtsy",
-      name: "乖巧问好",
-      icon: "🎀",
-      body: "translate(0 8)",
-      head: "rotate(9 150 152)",
-      armLeft: "rotate(34 176 176)",
-      armRight: "rotate(-16 124 176)"
+      leftPath: "M 176 176 Q 216 164 236 134",
+      leftHand: [238, 131],
+      rightPath: "M 124 176 Q 88 188 72 158",
+      rightHand: [70, 155]
     }
   ];
 

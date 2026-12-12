@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>✨ 小公主换装屋</title>
-  <link rel="stylesheet" href="style.css?v=20261212-4" />
+  <link rel="stylesheet" href="style.css?v=20261212-5" />
 </head>
 <body>
   <div class="app-shell">
@@ -102,19 +102,15 @@
                 <!-- 1. 后发（随头部一起摆动） -->
                 <g id="layer-back-hair"></g>
 
-                <!-- 2. 左臂组（画面右侧，高举拿玩偶，玩偶随手臂联动） -->
+                <!-- 2. 左臂组（动态路径，玩偶自动跟随手部坐标） -->
                 <g id="pose-arm-left">
-                  <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
-                  <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                  <circle cx="235" cy="129" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <g id="arm-left-shape"></g>
                   <g id="layer-handheld"></g>
                 </g>
 
-                <!-- 3. 右臂组（画面左侧，包包随手臂联动） -->
+                <!-- 3. 右臂组（动态路径，包包自动跟随手部坐标） -->
                 <g id="pose-arm-right">
-                  <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
-                  <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                  <circle cx="74" cy="229" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                  <g id="arm-right-shape"></g>
                   <g id="layer-bag"></g>
                 </g>
 
@@ -205,7 +201,7 @@
     </div>
   </div>
 
-  <script src="items.js?v=20261212-4"></script>
-  <script src="app.js?v=20261212-4"></script>
+  <script src="items.js?v=20261212-5"></script>
+  <script src="app.js?v=20261212-5"></script>
 </body>
 </html>

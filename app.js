@@ -26,8 +26,8 @@
     characterRoot: document.getElementById("character-root"),
     poseBody: document.getElementById("pose-body"),
     poseHead: document.getElementById("pose-head"),
-    poseArmLeft: document.getElementById("pose-arm-left"),
-    poseArmRight: document.getElementById("pose-arm-right"),
+    armLeftShape: document.getElementById("arm-left-shape"),
+    armRightShape: document.getElementById("arm-right-shape"),
     skinStop1: document.getElementById("skin-stop-1"),
     skinStop2: document.getElementById("skin-stop-2"),
     layerScene: document.getElementById("layer-scene"),
@@ -236,7 +236,7 @@
     const handheld = findById(D.HANDHELD, o.handheld);
     els.layerHandheld.innerHTML = handheld ? handheld.svg : "";
 
-    // 应用动作（Pose）：通过 SVG transform 属性直接联动身体、头部（含后发）、左右手臂（含玩偶和包包），拍照导出自动保留
+    // 应用动作（Pose）：动态绘制真实左右手臂路径，并让玩偶和包包精准跟随手部坐标
     const pose = findById(D.POSES, state.pose) || D.POSES[0];
     const setTf = (el, val) => {
       if (val) el.setAttribute("transform", val);
@@ -245,8 +245,24 @@
     setTf(els.poseBody, pose.body);
     setTf(els.poseHead, pose.head);
     setTf(els.layerBackHair, pose.head);
-    setTf(els.poseArmLeft, pose.armLeft);
-    setTf(els.poseArmRight, pose.armRight);
+
+    const buildArmSvg = (pathD, [hx, hy], hideHand) => `
+      <path d="${pathD}" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
+      <path d="${pathD}" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
+      ${hideHand ? "" : `<circle cx="${hx}" cy="${hy}" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />`}
+    `;
+    els.armLeftShape.innerHTML = buildArmSvg(pose.leftPath, pose.leftHand, pose.hideHands);
+    els.armRightShape.innerHTML = buildArmSvg(pose.rightPath, pose.rightHand, pose.hideHands);
+
+    if (pose.hideHands) {
+      els.layerHandheld.innerHTML = "";
+      els.layerBag.innerHTML = "";
+    } else {
+      const [lx, ly] = pose.leftHand;
+      const [rx, ry] = pose.rightHand;
+      setTf(els.layerHandheld, `translate(${lx - 235} ${ly - 129})`);
+      setTf(els.layerBag, `translate(${rx - 74} ${ry - 229})`);
+    }
   }
 
   // 渲染分类标签
