@@ -54,20 +54,43 @@
                 <stop offset="55%" stop-color="#9e4fa8" />
                 <stop offset="100%" stop-color="#ffd6eb" />
               </linearGradient>
-              <linearGradient id="skin-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffe6d5" />
-                <stop offset="100%" stop-color="#ffd2b8" />
+              <linearGradient id="sky-candy" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffe3f1" />
+                <stop offset="55%" stop-color="#fff0d9" />
+                <stop offset="100%" stop-color="#d8f8ff" />
               </linearGradient>
-              <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#5a3e5c" flood-opacity="0.16" />
-              </filter>
+              <linearGradient id="sky-forest" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1b4332" />
+                <stop offset="55%" stop-color="#40916c" />
+                <stop offset="100%" stop-color="#b7e4c7" />
+              </linearGradient>
+              <linearGradient id="sky-mermaid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="55%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#a5f3fc" />
+              </linearGradient>
+              <linearGradient id="sky-winter" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="55%" stop-color="#93c5fd" />
+                <stop offset="100%" stop-color="#eff6ff" />
+              </linearGradient>
+              <linearGradient id="sky-garden" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9be2ff" />
+                <stop offset="55%" stop-color="#dcfce7" />
+                <stop offset="100%" stop-color="#fef9c3" />
+              </linearGradient>
+              <!-- 肤色渐变（由捏脸动态更新） -->
+              <linearGradient id="skin-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="skin-stop-1" offset="0%" stop-color="#ffe6d5" />
+                <stop id="skin-stop-2" offset="100%" stop-color="#ffd2b8" />
+              </linearGradient>
             </defs>
 
             <!-- 场景背景 -->
             <g id="layer-scene"></g>
 
-            <!-- 角色容器（支持换装弹跳动画） -->
-            <g id="character-root" transform="translate(10, 26)">
+            <!-- 角色容器：缩小至 0.80 并居中留白，确保皇冠、玩偶、裙摆、鞋子完整不裁切 -->
+            <g id="character-root" transform="translate(40, 74) scale(0.80)">
               <!-- 脚底阴影 -->
               <ellipse cx="150" cy="398" rx="52" ry="10" fill="rgba(90, 62, 92, 0.16)" />
 
@@ -77,55 +100,38 @@
               <!-- 2. 基础身体 -->
               <g id="layer-body">
                 <!-- 脖子 -->
-                <rect x="139" y="148" width="22" height="22" rx="8" fill="#ffd2b8" stroke="#4a3340" stroke-width="2.5" />
+                <rect x="139" y="148" width="22" height="22" rx="8" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
                 <!-- 左臂（画面右侧，高举拿小玩偶，致敬原图！） -->
                 <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
                 <path d="M 176 176 Q 210 162 232 132" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                <circle cx="235" cy="129" r="9.5" fill="#ffe0cc" stroke="#4a3340" stroke-width="2.5" />
+                <circle cx="235" cy="129" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
 
                 <!-- 右臂（画面左侧，开心微张） -->
                 <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
                 <path d="M 124 176 Q 92 198 76 226" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-                <circle cx="74" cy="229" r="9.5" fill="#ffe0cc" stroke="#4a3340" stroke-width="2.5" />
+                <circle cx="74" cy="229" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
 
                 <!-- 双腿 -->
                 <rect x="122" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
                 <rect x="158" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
 
-                <!-- 躯干（基础打底小背心，防止切换瞬间空白） -->
+                <!-- 躯干（基础打底小背心） -->
                 <path d="M 122 168 Q 150 160 178 168 L 184 268 Q 150 278 116 268 Z" fill="#fff5f8" stroke="#4a3340" stroke-width="2.5" />
 
                 <!-- 头部 -->
                 <ellipse cx="150" cy="100" rx="54" ry="50" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="3" />
                 <!-- 耳朵 -->
-                <circle cx="96" cy="106" r="9" fill="#ffd8c2" stroke="#4a3340" stroke-width="2.5" />
-                <circle cx="204" cy="106" r="9" fill="#ffd8c2" stroke="#4a3340" stroke-width="2.5" />
+                <circle cx="96" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
+                <circle cx="204" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
 
                 <!-- 腮红 -->
                 <ellipse cx="116" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
                 <ellipse cx="184" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
 
-                <!-- 眼睛（带眨眼动画类） -->
-                <g class="eyes-group">
-                  <!-- 左眼 -->
-                  <ellipse cx="128" cy="100" rx="10" ry="12" fill="#3a2632" />
-                  <circle cx="131" cy="95" r="4" fill="#ffffff" />
-                  <circle cx="125" cy="104" r="2" fill="#ffffff" />
-                  <path d="M 117 92 L 111 87 M 120 89 L 116 83" stroke="#3a2632" stroke-width="2.2" stroke-linecap="round" />
-                  <!-- 右眼 -->
-                  <ellipse cx="172" cy="100" rx="10" ry="12" fill="#3a2632" />
-                  <circle cx="175" cy="95" r="4" fill="#ffffff" />
-                  <circle cx="169" cy="104" r="2" fill="#ffffff" />
-                  <path d="M 183 92 L 189 87 M 180 89 L 184 83" stroke="#3a2632" stroke-width="2.2" stroke-linecap="round" />
-                </g>
-
-                <!-- 眉毛 -->
-                <path d="M 118 82 Q 128 77 137 82" fill="none" stroke="#4a3340" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M 163 82 Q 172 77 182 82" fill="none" stroke="#4a3340" stroke-width="2.4" stroke-linecap="round" />
-
-                <!-- 开心大笑嘴巴 -->
-                <path d="M 138 120 Q 150 137 162 120 Z" fill="#ff6b8b" stroke="#4a3340" stroke-width="2.5" stroke-linejoin="round" />
-                <path d="M 143 128 Q 150 124 157 128 Q 150 134 143 128 Z" fill="#ff9eb5" />
+                <!-- 捏脸：眼睛、眉毛、嘴巴动态层 -->
+                <g id="layer-eyes" class="eyes-group"></g>
+                <g id="layer-brows"></g>
+                <g id="layer-mouth"></g>
               </g>
 
               <!-- 3. 鞋子/袜子 -->

@@ -1,11 +1,20 @@
 (() => {
   const D = window.GAME_DATA;
 
-  // 当前装扮状态（默认致敬原图经典款！）
+  const DEFAULT_FACE = {
+    skin: "rosy",
+    hairColor: "black",
+    eyes: "classic",
+    mouth: "laugh",
+    brows: "natural"
+  };
+
+  // 当前装扮与捏脸状态（默认致敬原图经典款！）
   const state = {
     sceneIndex: 0,
     activeCategory: "sets",
     soundEnabled: true,
+    face: { ...DEFAULT_FACE },
     outfit: { ...D.SETS[0].outfit }
   };
 
@@ -13,9 +22,14 @@
   const els = {
     stageSvg: document.getElementById("stage-svg"),
     characterRoot: document.getElementById("character-root"),
+    skinStop1: document.getElementById("skin-stop-1"),
+    skinStop2: document.getElementById("skin-stop-2"),
     layerScene: document.getElementById("layer-scene"),
     layerBackHair: document.getElementById("layer-back-hair"),
     layerFrontHair: document.getElementById("layer-front-hair"),
+    layerEyes: document.getElementById("layer-eyes"),
+    layerBrows: document.getElementById("layer-brows"),
+    layerMouth: document.getElementById("layer-mouth"),
     layerHeadwear: document.getElementById("layer-headwear"),
     layerTop: document.getElementById("layer-top"),
     layerBottom: document.getElementById("layer-bottom"),
@@ -116,7 +130,7 @@
     const stars = ["✨", "⭐", "💖", "🌟"];
     let html = "";
     for (let i = 0; i < 6; i++) {
-      const x = 70 + Math.random() * 180;
+      const x = 66 + Math.random() * 188;
       const y = 90 + Math.random() * 250;
       const emoji = stars[i % stars.length];
       html += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${16 + (i % 3) * 4}" class="sparkle-burst">${emoji}</text>`;
@@ -157,17 +171,39 @@
   // 辅助查找
   const findById = (list, id) => list.find((x) => x.id === id) || null;
 
-  // 渲染舞台场景与角色
+  // 把发型占位符替换为当前选中的发色
+  function applyHairColor(svgStr) {
+    const hc = findById(D.HAIR_COLORS, state.face.hairColor) || D.HAIR_COLORS[0];
+    return svgStr
+      .replaceAll("{{HAIR_FILL}}", hc.fill)
+      .replaceAll("{{HAIR_STROKE}}", hc.stroke);
+  }
+
+  // 渲染舞台场景、捏脸与服饰
   function renderStage() {
     const scene = D.SCENES[state.sceneIndex];
     els.layerScene.innerHTML = scene.svg;
     els.sceneIcon.textContent = scene.icon;
     els.sceneLabel.textContent = scene.name;
 
+    // 肤色
+    const skin = findById(D.SKIN_TONES, state.face.skin) || D.SKIN_TONES[1];
+    els.skinStop1.setAttribute("stop-color", skin.top);
+    els.skinStop2.setAttribute("stop-color", skin.bottom);
+
+    // 眼睛、眉毛、嘴巴
+    const eyes = findById(D.EYES, state.face.eyes) || D.EYES[0];
+    const brows = findById(D.BROWS, state.face.brows) || D.BROWS[0];
+    const mouth = findById(D.MOUTHS, state.face.mouth) || D.MOUTHS[0];
+    els.layerEyes.innerHTML = eyes.svg;
+    els.layerBrows.innerHTML = brows.svg;
+    els.layerMouth.innerHTML = mouth.svg;
+
+    // 发型 + 发色
     const o = state.outfit;
     const hair = findById(D.HAIRS, o.hair) || D.HAIRS[0];
-    els.layerBackHair.innerHTML = hair.back;
-    els.layerFrontHair.innerHTML = hair.front;
+    els.layerBackHair.innerHTML = applyHairColor(hair.back);
+    els.layerFrontHair.innerHTML = applyHairColor(hair.front);
 
     const headwear = findById(D.HEADWEAR, o.headwear);
     els.layerHeadwear.innerHTML = headwear ? headwear.svg : "";
@@ -213,9 +249,73 @@
     return Object.keys(setObj.outfit).every((k) => state.outfit[k] === setObj.outfit[k]);
   }
 
+  // 渲染捏脸面板
+  function renderFacePanel() {
+    const skinHtml = D.SKIN_TONES.map((s) => `
+      <button class="swatch-btn ${state.face.skin === s.id ? "selected" : ""}"
+        data-face="skin" data-id="${s.id}" type="button" title="${s.name}"
+        style="background: linear-gradient(135deg, ${s.top}, ${s.bottom});"></button>
+    `).join("");
+
+    const hairColorHtml = D.HAIR_COLORS.map((c) => `
+      <button class="swatch-btn ${state.face.hairColor === c.id ? "selected" : ""}"
+        data-face="hairColor" data-id="${c.id}" type="button" title="${c.name}"
+        style="background: ${c.fill};"></button>
+    `).join("");
+
+    const eyesHtml = D.EYES.map((e) => `
+      <button class="face-card ${state.face.eyes === e.id ? "selected" : ""}" data-face="eyes" data-id="${e.id}" type="button">
+        <svg viewBox="0 0 44 26" xmlns="http://www.w3.org/2000/svg">${e.thumb}</svg>
+        <span>${e.name}</span>
+      </button>
+    `).join("");
+
+    const mouthsHtml = D.MOUTHS.map((m) => `
+      <button class="face-card ${state.face.mouth === m.id ? "selected" : ""}" data-face="mouth" data-id="${m.id}" type="button">
+        <svg viewBox="0 0 44 26" xmlns="http://www.w3.org/2000/svg">${m.thumb}</svg>
+        <span>${m.name}</span>
+      </button>
+    `).join("");
+
+    const browsHtml = D.BROWS.map((b) => `
+      <button class="face-card ${state.face.brows === b.id ? "selected" : ""}" data-face="brows" data-id="${b.id}" type="button">
+        <svg viewBox="0 0 44 26" xmlns="http://www.w3.org/2000/svg">${b.thumb}</svg>
+        <span>${b.name}</span>
+      </button>
+    `).join("");
+
+    els.wardrobeList.innerHTML = `
+      <div class="face-section">
+        <div class="face-section-title">🌈 发色</div>
+        <div class="swatch-grid">${hairColorHtml}</div>
+      </div>
+      <div class="face-section">
+        <div class="face-section-title">🍑 肤色</div>
+        <div class="swatch-grid">${skinHtml}</div>
+      </div>
+      <div class="face-section">
+        <div class="face-section-title">👀 眼睛</div>
+        <div class="face-grid">${eyesHtml}</div>
+      </div>
+      <div class="face-section">
+        <div class="face-section-title">👄 嘴巴</div>
+        <div class="face-grid">${mouthsHtml}</div>
+      </div>
+      <div class="face-section">
+        <div class="face-section-title">✨ 眉毛</div>
+        <div class="face-grid">${browsHtml}</div>
+      </div>
+    `;
+  }
+
   // 渲染右侧竖向衣橱卡片
   function renderWardrobeList() {
     const cat = state.activeCategory;
+    if (cat === "face") {
+      renderFacePanel();
+      return;
+    }
+
     if (cat === "sets") {
       els.wardrobeList.innerHTML = D.SETS.map((s) => {
         const selected = isSetActive(s) ? "selected" : "";
@@ -242,10 +342,11 @@
     const items = map[cat] || [];
     els.wardrobeList.innerHTML = items.map((item) => {
       const selected = state.outfit[cat] === item.id ? "selected" : "";
+      const thumbSvg = cat === "hair" ? applyHairColor(item.thumb) : item.thumb;
       return `
         <button class="item-card ${selected}" data-type="${cat}" data-id="${item.id}" type="button">
           <div class="item-thumb">
-            <svg viewBox="0 0 64 60" xmlns="http://www.w3.org/2000/svg">${item.thumb}</svg>
+            <svg viewBox="0 0 64 60" xmlns="http://www.w3.org/2000/svg">${thumbSvg}</svg>
           </div>
           <div class="item-name">${item.name}</div>
         </button>
@@ -254,10 +355,15 @@
   }
 
   // 应用整套主题
-  function applySet(setId) {
+  function applySet(setId, resetFace = false) {
     const s = findById(D.SETS, setId);
     if (!s) return;
     state.outfit = { ...s.outfit };
+    if (resetFace) {
+      state.face = { ...DEFAULT_FACE };
+    } else if (s.hairColor) {
+      state.face.hairColor = s.hairColor;
+    }
     const sceneIdx = D.SCENES.findIndex((sc) => sc.id === s.scene);
     if (sceneIdx >= 0) state.sceneIndex = sceneIdx;
     renderStage();
@@ -290,10 +396,18 @@
     playPop();
   }
 
-  // 随机混搭
+  // 随机混搭（同时随机捏脸与场景！）
   function randomizeOutfit() {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
     const useDress = Math.random() < 0.45;
+    state.sceneIndex = Math.floor(Math.random() * D.SCENES.length);
+    state.face = {
+      skin: state.face.skin,
+      hairColor: pick(D.HAIR_COLORS),
+      eyes: pick(D.EYES),
+      mouth: pick(D.MOUTHS),
+      brows: pick(D.BROWS)
+    };
     state.outfit = {
       hair: pick(D.HAIRS),
       headwear: pick(D.HEADWEAR),
@@ -311,7 +425,7 @@
     showToast("🎲 叮咚！随机新造型！");
   }
 
-  // 拍照留念（把 SVG 渲染到 Canvas 生成可保存的纪念卡）
+  // 拍照留念（把完整 SVG 含捏脸与新场景渲染到 Canvas 生成可保存 PNG）
   function takeSnapshot() {
     playShutter();
     els.layerEffects.innerHTML = "";
@@ -360,11 +474,22 @@
   });
 
   els.wardrobeList.addEventListener("click", (e) => {
+    const faceBtn = e.target.closest("[data-face]");
+    if (faceBtn) {
+      const { face, id } = faceBtn.dataset;
+      state.face[face] = id;
+      renderStage();
+      renderWardrobeList();
+      triggerBounceAndSparkles();
+      playPop();
+      return;
+    }
+
     const card = e.target.closest(".item-card");
     if (!card) return;
     const { type, id } = card.dataset;
     if (type === "set") {
-      applySet(id);
+      applySet(id, false);
     } else {
       applyItem(type, id);
     }
@@ -385,7 +510,7 @@
   });
 
   els.btnRandom.addEventListener("click", randomizeOutfit);
-  els.btnReset.addEventListener("click", () => applySet("set-sketch"));
+  els.btnReset.addEventListener("click", () => applySet("set-sketch", true));
   els.btnConfetti.addEventListener("click", triggerConfetti);
   els.btnPhoto.addEventListener("click", takeSnapshot);
 
