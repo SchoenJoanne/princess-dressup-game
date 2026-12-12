@@ -143,16 +143,21 @@ html, body {
   flex: 1 1 auto;
   min-height: 0;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-lg);
   border: 3px solid #ffffff;
   box-shadow: inset 0 0 0 2px var(--border), var(--shadow-md);
   overflow: hidden;
-  background: #fff0f7;
+  background: radial-gradient(circle at center, #fff7fb 0%, #ffe6f2 100%);
 }
 
 #stage-svg {
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   display: block;
 }
 
@@ -607,14 +612,168 @@ html, body {
   100% { opacity: 0; transform: translateY(240px) rotate(360deg); }
 }
 
-@media (min-width: 560px) {
-  body {
-    padding: 14px 0;
-  }
+/* iPad 竖屏适配 (700px - 1023px) */
+@media (min-width: 700px) {
   .app-shell {
-    height: calc(100dvh - 28px);
-    border-radius: 28px;
-    border: 6px solid #ffffff;
-    overflow: hidden;
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+
+  .top-bar {
+    padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 12px max(18px, env(safe-area-inset-left));
+  }
+
+  .brand-icon { font-size: 26px; }
+  .brand-title { font-size: 21px; }
+  .pill-btn { padding: 8px 16px; font-size: 15px; gap: 6px; }
+  .icon-btn { width: 42px; height: 42px; font-size: 20px; }
+
+  .main-area {
+    padding: 14px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    gap: 14px;
+  }
+
+  .stage-panel {
+    flex: 1 1 56%;
+    gap: 12px;
+  }
+
+  .stage-controls {
+    gap: 10px;
+  }
+
+  .action-btn {
+    padding: 12px 6px;
+    font-size: 14px;
+    border-radius: 16px;
+    gap: 4px;
+  }
+
+  .action-btn span:first-child {
+    font-size: 22px;
+  }
+
+  .wardrobe-panel {
+    flex: 0 0 44%;
+    max-width: 440px;
+  }
+
+  .category-tabs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 10px;
+  }
+
+  .cat-tab {
+    padding: 9px 4px;
+    font-size: 13px;
+    border-radius: 12px;
+  }
+
+  .cat-tab .cat-icon {
+    font-size: 16px;
+  }
+
+  .wardrobe-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .item-card {
+    min-height: 112px;
+    padding: 10px 8px;
+    border-radius: 16px;
+  }
+
+  .item-thumb {
+    width: 74px;
+    height: 70px;
+  }
+
+  .item-name {
+    font-size: 14px;
+  }
+
+  .face-section {
+    grid-column: 1 / -1;
+    padding: 10px;
+  }
+
+  .face-section-title {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  .face-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .face-card {
+    padding: 8px 4px;
+  }
+
+  .face-card svg {
+    width: 52px;
+    height: 30px;
+  }
+
+  .face-card span {
+    font-size: 12px;
+  }
+}
+
+/* iPad 横屏与大屏适配 (>= 1024px) */
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 1440px;
+  }
+
+  .stage-panel {
+    flex: 1 1 52%;
+  }
+
+  .wardrobe-panel {
+    flex: 0 0 48%;
+    max-width: 620px;
+  }
+
+  .category-tabs {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    padding: 10px 12px;
+  }
+
+  .wardrobe-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .item-card {
+    min-height: 120px;
+  }
+
+  .item-thumb {
+    width: 80px;
+    height: 76px;
+  }
+
+  .swatch-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .face-grid {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
