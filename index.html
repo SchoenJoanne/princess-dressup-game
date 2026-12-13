@@ -4,33 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>✨ 小公主换装屋</title>
-  <link rel="stylesheet" href="style.css?v=20261212-6" />
+  <title>星愿公主 · 小公主换装屋</title>
+  <link rel="stylesheet" href="style.css?v=20261213-1" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部栏 -->
-    <header class="top-bar">
-      <div class="brand">
-        <span class="brand-icon">👑</span>
-        <h1 class="brand-title">小公主换装屋</h1>
-      </div>
-      <div class="top-actions">
-        <button id="btn-scene" class="pill-btn" type="button" aria-label="切换背景">
-          <span id="scene-icon">🌈</span>
-          <span id="scene-label">彩虹舞台</span>
-        </button>
-        <button id="btn-sound" class="icon-btn" type="button" aria-label="音效开关" title="音效开关">
-          🔊
-        </button>
-      </div>
-    </header>
 
-    <!-- 主体：左舞台 + 右衣橱 -->
     <main class="main-area">
       <!-- 左侧：展示舞台 -->
       <section class="stage-panel" aria-label="换装舞台">
         <div class="stage-viewport" id="stage-viewport">
+          <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon"></span>
+        <h1 class="brand-title">星愿公主</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-scene" class="pill-btn" type="button" aria-label="切换背景">
+          <span id="scene-icon"></span>
+          <span id="scene-label">月光城堡</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="音效开关" title="音效开关">
+
+        </button>
+      </div>
+    </header>
+          <img id="terrace" src="terrace.webp" alt="" />
+          <div class="dust" aria-hidden="true"></div>
           <!-- 底层：独立场景背景 SVG，使用 slice 100% 铺满舞台，绝无上下白边 -->
           <svg id="scene-svg" viewBox="0 0 320 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -89,7 +89,7 @@
           </svg>
 
           <!-- 顶层：独立人物 SVG，viewBox 严格以人物几何中心 (x=150) 对称裁剪，使用 meet 绝对居中 -->
-          <svg id="char-svg" viewBox="10 0 280 420" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <svg id="char-svg" viewBox="0 -4 300 424" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="skin-grad" x1="0" y1="0" x2="0" y2="1">
                 <stop id="skin-stop-1" offset="0%" stop-color="#ffe6d5" />
@@ -97,7 +97,7 @@
               </linearGradient>
             </defs>
 
-            <!-- 角色容器 -->
+            <defs id="royal-defs"></defs>
             <g id="character-root">
               <!-- 脚底阴影 -->
               <ellipse cx="150" cy="398" rx="52" ry="10" fill="rgba(90, 62, 92, 0.16)" />
@@ -121,10 +121,10 @@
 
                 <!-- 4. 双腿与躯干 -->
                 <g id="layer-body">
-                  <rect x="139" y="148" width="22" height="22" rx="8" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                  <rect x="122" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                  <rect x="158" y="276" width="20" height="106" rx="10" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                  <path d="M 122 168 Q 150 160 178 168 L 184 268 Q 150 278 116 268 Z" fill="#fff5f8" stroke="#4a3340" stroke-width="2.5" />
+                  <rect x="122" y="265" width="20" height="117" rx="10" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
+                  <rect x="158" y="265" width="20" height="117" rx="10" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
+                  <path d="M140 135L140 156Q139 163 122 168L127 213L119 268Q150 277 181 268L173 213L178 168Q161 163 160 156L160 135Z" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
+                  <path d="M140 144Q150 148 160 144V155Q150 160 140 155" fill="#a8524a44"/>
                 </g>
 
                 <!-- 5. 鞋子/袜子 -->
@@ -139,13 +139,10 @@
                 <!-- 8. 连衣裙/套装礼服 -->
                 <g id="layer-dress"></g>
 
+                <g id="layer-sleeves"></g>
                 <!-- 9. 头部组（脸、五官、前发、头饰一起歪头联动） -->
                 <g id="pose-head">
-                  <ellipse cx="150" cy="100" rx="54" ry="50" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="3" />
-                  <circle cx="96" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                  <circle cx="204" cy="106" r="9" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />
-                  <ellipse cx="116" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
-                  <ellipse cx="184" cy="116" rx="10" ry="6" fill="#ff9eb5" opacity="0.55" />
+                  <g id="portrait"></g>
                   <g id="layer-eyes" class="eyes-group"></g>
                   <g id="layer-brows"></g>
                   <g id="layer-mouth"></g>
@@ -169,22 +166,23 @@
         <!-- 舞台底部趣味按钮 -->
         <div class="stage-controls">
           <button id="btn-random" class="action-btn btn-pink" type="button">
-            <span>🎲</span><span>随机</span>
+            <span class="tool-icon"></span><span>随机</span>
           </button>
           <button id="btn-reset" class="action-btn btn-blue" type="button">
-            <span>🔄</span><span>原图</span>
+            <span class="tool-icon"></span><span>原画</span>
           </button>
           <button id="btn-confetti" class="action-btn btn-yellow" type="button">
-            <span>🎉</span><span>撒花</span>
+            <span class="tool-icon"></span><span>撒花</span>
           </button>
           <button id="btn-photo" class="action-btn btn-purple" type="button">
-            <span>📸</span><span>拍照</span>
+            <span class="tool-icon"></span><span>拍照</span>
           </button>
         </div>
       </section>
 
       <!-- 右侧：竖向衣橱栏 -->
       <aside class="wardrobe-panel" aria-label="装扮衣橱">
+        <h2 class="wardrobe-heading"><i></i>魔法衣橱<i></i></h2>
         <nav class="category-tabs" id="category-tabs" role="tablist" aria-label="装扮分类"></nav>
         <div class="wardrobe-list" id="wardrobe-list" role="tabpanel"></div>
       </aside>
@@ -195,7 +193,7 @@
   <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-title">
     <div class="modal-card">
       <div class="modal-header">
-        <h2 id="photo-title">📸 专属换装纪念卡</h2>
+        <h2 id="photo-title">我的星愿纪念卡</h2>
         <button id="btn-close-modal" class="close-btn" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="polaroid-frame">
@@ -203,13 +201,15 @@
         <p class="polaroid-caption" id="photo-caption">✨ 我的可爱穿搭 ✨</p>
       </div>
       <div class="modal-actions">
-        <a id="btn-download-photo" class="primary-btn" download="小公主换装纪念照.png">💾 保存图片</a>
+        <a id="btn-download-photo" class="primary-btn" download="小公主换装纪念照.png">保存图片</a>
         <button id="btn-modal-ok" class="secondary-btn" type="button">继续换装</button>
       </div>
     </div>
   </div>
 
-  <script src="items.js?v=20261212-6"></script>
-  <script src="app.js?v=20261212-6"></script>
+  <script src="items.js?v=20261213-1"></script>
+  <script src="royal.js?v=20261213-1"></script>
+  <script src="icons.js?v=20261213-1"></script>
+  <script src="app.js?v=20261213-1"></script>
 </body>
 </html>

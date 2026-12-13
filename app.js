@@ -9,13 +9,13 @@
     brows: "natural"
   };
 
-  // 当前装扮、捏脸与动作状态（默认致敬原图经典款！）
+  // 当前装扮、捏脸与动作状态（保留原画还原入口）
   const state = {
     sceneIndex: 0,
     activeCategory: "sets",
     soundEnabled: true,
-    pose: "classic",
-    face: { ...DEFAULT_FACE },
+    pose: D.SETS[0].pose,
+    face: { ...DEFAULT_FACE, hairColor: D.SETS[0].hairColor },
     outfit: { ...D.SETS[0].outfit }
   };
 
@@ -63,6 +63,24 @@
     btnCloseModal: document.getElementById("btn-close-modal"),
     btnModalOk: document.getElementById("btn-modal-ok")
   };
+
+  const terrace = document.getElementById("terrace");
+  const sleeves = document.getElementById("layer-sleeves");
+  const torso = document.getElementById("layer-body");
+  const armGroups = ["pose-arm-left", "pose-arm-right"].map(id => document.getElementById(id));
+  els.charSvg.querySelector("defs").insertAdjacentHTML("beforeend",D.satinDefs);
+  document.getElementById("portrait").innerHTML = D.portrait;
+  document.querySelector(".brand-icon").innerHTML = badge("headwear");
+  els.btnSound.innerHTML = badge("sound");
+  els.btnSound.setAttribute("aria-pressed","true");
+  els.sceneIcon.innerHTML = badge("scene");
+  document.querySelectorAll(".action-btn").forEach(btn => {
+    btn.firstElementChild.innerHTML = badge(btn.id.slice(4));
+  });
+  document.querySelector(".dust").innerHTML = Array.from({length:26},(_,i)=>{
+    const size = i%3+2;
+    return '<i style="left:'+((i*43)%99)+'%;top:'+((i*17)%91+10)+'%;width:'+size+'px;height:'+size+'px;animation-delay:-'+i*.33+'s"></i>';
+  }).join("");
 
   // Web Audio 合成柔和音效（无需外部音频文件）
   let audioCtx = null;
@@ -143,16 +161,16 @@
   // 角色弹跳 + 星星闪烁
   function triggerBounceAndSparkles() {
     els.characterRoot.classList.remove("pop-bounce");
-    void els.characterRoot.offsetWidth;
+    void els.characterRoot.getBoundingClientRect();
     els.characterRoot.classList.add("pop-bounce");
 
-    const stars = ["✨", "⭐", "💖", "🌟"];
+    const stars = ["✦", "✧", "♡", "✦"];
     let html = "";
     for (let i = 0; i < 6; i++) {
       const x = 66 + Math.random() * 188;
       const y = 90 + Math.random() * 250;
       const emoji = stars[i % stars.length];
-      html += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${16 + (i % 3) * 4}" class="sparkle-burst">${emoji}</text>`;
+      html += `<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${16 + (i % 3) * 4}" fill="#fffacd" stroke="#e59336" stroke-width=".45" class="sparkle-burst">${emoji}</text>`;
     }
     els.layerEffects.innerHTML = html;
     setTimeout(() => {
@@ -202,11 +220,12 @@
   function renderStage() {
     const scene = D.SCENES[state.sceneIndex];
     els.layerScene.innerHTML = scene.svg;
-    els.sceneIcon.textContent = scene.icon;
+    terrace.hidden = scene.id !== "terrace";
     els.sceneLabel.textContent = scene.name;
 
     // 肤色
     const skin = findById(D.SKIN_TONES, state.face.skin) || D.SKIN_TONES[1];
+    document.getElementById("royal-defs").innerHTML = D.royalDefs(findById(D.HAIR_COLORS,state.face.hairColor),skin);
     els.skinStop1.setAttribute("stop-color", skin.top);
     els.skinStop2.setAttribute("stop-color", skin.bottom);
 
@@ -241,8 +260,13 @@
     const shoes = findById(D.SHOES, o.shoes);
     els.layerShoes.innerHTML = shoes ? shoes.svg : "";
 
+    const dress = findById(D.DRESSES, o.dress);
+    sleeves.innerHTML = dress?.bodice || "";
+    // 手臂在裙摆上方、袖子下方，背手时移到身后。
+    const front = !pose.hideHands && (dress?.bodice || pose.id==="hug" || pose.id==="akimbo");
+    armGroups.forEach(group => els.poseBody.insertBefore(group, front ? sleeves : torso));
     if (o.dress) {
-      const dress = findById(D.DRESSES, o.dress);
+
       els.layerDress.innerHTML = dress ? dress.svg : "";
       els.layerTop.innerHTML = "";
       els.layerBottom.innerHTML = "";
@@ -269,11 +293,20 @@
     setTf(els.poseHead, pose.head);
     setTf(els.layerBackHair, pose.head);
 
-    const buildArmSvg = (pathD, [hx, hy], hideHand) => `
-      <path d="${pathD}" fill="none" stroke="#4a3340" stroke-width="18" stroke-linecap="round" />
-      <path d="${pathD}" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
-      ${hideHand ? "" : `<circle cx="${hx}" cy="${hy}" r="9.5" fill="url(#skin-grad)" stroke="#4a3340" stroke-width="2.5" />`}
-    `;
+    const buildArmSvg = (pathD, [hx,hy], hideHand) => {
+      const controls=pathD.match(/-?\d+(?:\.\d+)?/g).map(Number);
+      const angle=Math.atan2(controls[2]-hx,hy-controls[3])*180/Math.PI;
+      const palm = hideHand ? "" : `
+        <g transform="translate(${hx} ${hy}) rotate(${angle}) scale(${hx>150?1:-1} 1)">
+          <path d="M-6-5Q-11 1-9 4Q-8 6-5 3C-4 12 1 15 5 9Q9 4 6-5" fill="url(#skin-grad)" stroke="#a9534a" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M-7-5Q0-2 7-5" stroke="url(#goldVert)" stroke-width="3.5" fill="none"/>
+          <path d="M0 7L1 10M3 6L4 9" stroke="#ae635a" stroke-width=".7" fill="none"/>
+        </g>`;
+      return `
+        <path d="${pathD}" fill="none" stroke="#ab554d" stroke-width="16" stroke-linecap="round" />
+        <path d="${pathD}" fill="none" stroke="url(#skin-grad)" stroke-width="13" stroke-linecap="round" />
+        ${palm}`;
+    };
     els.armLeftShape.innerHTML = buildArmSvg(pose.leftPath, pose.leftHand, pose.hideHands);
     els.armRightShape.innerHTML = buildArmSvg(pose.rightPath, pose.rightHand, pose.hideHands);
 
@@ -293,6 +326,14 @@
     // 动作专属特效（打呼噜 Zzz/呼噜泡、游泳水花等）与持续微动画
     els.layerPoseFx.innerHTML = pose.fxSvg || "";
     els.characterRoot.classList.remove("pose-sleep-anim", "pose-swim-anim");
+    // 按变换后的边界给皇冠、裙摆和手持物留出余量，避免动作时裁剪。
+    const b = els.characterRoot.getBBox();
+    const pad = pose.animClass ? 27 : 11;
+    const x = Math.min(0, b.x-pad);
+    const y = Math.min(-5,b.y-pad);
+    const width = Math.max(300,b.x+b.width+pad)-x;
+    const height = Math.max(420,b.y+b.height+pad)-y;
+    els.charSvg.setAttribute("viewBox", [x,y,width,height].join(" "));
     if (pose.animClass) {
       els.characterRoot.classList.add(pose.animClass);
     }
@@ -304,7 +345,7 @@
       const active = cat.id === state.activeCategory ? "active" : "";
       return `
         <button class="cat-tab ${active}" data-cat="${cat.id}" type="button" role="tab" aria-selected="${cat.id === state.activeCategory}">
-          <span class="cat-icon">${cat.icon}</span>
+          <span class="cat-icon">${badge(cat.id)}</span>
           <span>${cat.label}</span>
         </button>
       `;
@@ -320,13 +361,13 @@
   function renderFacePanel() {
     const skinHtml = D.SKIN_TONES.map((s) => `
       <button class="swatch-btn ${state.face.skin === s.id ? "selected" : ""}"
-        data-face="skin" data-id="${s.id}" type="button" title="${s.name}"
+        aria-label="${s.name}" data-face="skin" data-id="${s.id}" type="button" title="${s.name}"
         style="background: linear-gradient(135deg, ${s.top}, ${s.bottom});"></button>
     `).join("");
 
     const hairColorHtml = D.HAIR_COLORS.map((c) => `
       <button class="swatch-btn ${state.face.hairColor === c.id ? "selected" : ""}"
-        data-face="hairColor" data-id="${c.id}" type="button" title="${c.name}"
+        aria-label="${c.name}" data-face="hairColor" data-id="${c.id}" type="button" title="${c.name}"
         style="background: ${c.fill};"></button>
     `).join("");
 
@@ -375,62 +416,36 @@
     `;
   }
 
-  // 渲染右侧竖向衣橱卡片
+  // 缩略图使用独立的渐变 ID，避免换装后引用到别的裙子的颜色。
+  function miniature(view, svg, key, cls="") {
+    const local = svg.replace(/id="([^"]+)"/g,'id="mini-'+key+'-$1"')
+      .replace(/url\(#([^)]*)\)/g,(ref,id)=>svg.includes('id="'+id+'"')?'url(#mini-'+key+'-'+id+')':ref);
+    return '<svg class="'+cls+'" viewBox="'+view+'" aria-hidden="true">'+local+'</svg>';
+  }
+  function preview(cat,item) {
+    if(cat==="scene") return item.id==="terrace" ? '<img src="'+terrace.src+'" alt=""/>' : miniature("0 0 320 460",item.svg,item.id,"landscape");
+    if(cat==="pose") return '<span style="font-size:42px">'+item.icon+'</span>';
+    if(cat==="sets") {
+      const o=item.outfit;
+      const dress=findById(D.DRESSES,o.dress);
+      const clothing=dress ? dress.svg+(dress.bodice||"") : findById(D.BOTTOMS,o.bottom).svg+findById(D.TOPS,o.top).svg;
+      return miniature(dress?.view || "44 145 212 239",clothing,item.id);
+    }
+    if(cat==="hair") return miniature("43 10 214 238", applyHairColor(item.back)+
+      '<ellipse cx="150" cy="102" rx="53" ry="50" fill="url(#skin-grad)"/>'+applyHairColor(item.front),item.id);
+    return item.view ? miniature(item.view,item.svg+(item.bodice||""),item.id) : miniature("0 0 64 60",item.thumb,item.id);
+  }
   function renderWardrobeList() {
     const cat = state.activeCategory;
-    if (cat === "face") {
-      renderFacePanel();
-      return;
-    }
-
-    if (cat === "pose") {
-      els.wardrobeList.innerHTML = D.POSES.map((p) => {
-        const selected = state.pose === p.id ? "selected" : "";
-        return `
-          <button class="item-card ${selected}" data-type="pose" data-id="${p.id}" type="button">
-            <div class="item-thumb" style="font-size:36px;">${p.icon}</div>
-            <div class="item-name">${p.name}</div>
-          </button>
-        `;
-      }).join("");
-      return;
-    }
-
-    if (cat === "sets") {
-      els.wardrobeList.innerHTML = D.SETS.map((s) => {
-        const selected = isSetActive(s) ? "selected" : "";
-        return `
-          <button class="item-card ${selected}" data-type="set" data-id="${s.id}" type="button">
-            <div class="item-thumb" style="font-size:36px;">${s.icon}</div>
-            <div class="item-name">${s.name}</div>
-          </button>
-        `;
-      }).join("");
-      return;
-    }
-
-    const map = {
-      dress: D.DRESSES,
-      top: D.TOPS,
-      bottom: D.BOTTOMS,
-      hair: D.HAIRS,
-      headwear: D.HEADWEAR,
-      handheld: D.HANDHELD,
-      bag: D.BAGS,
-      shoes: D.SHOES
-    };
-    const items = map[cat] || [];
-    els.wardrobeList.innerHTML = items.map((item) => {
-      const selected = state.outfit[cat] === item.id ? "selected" : "";
-      const thumbSvg = cat === "hair" ? applyHairColor(item.thumb) : item.thumb;
-      return `
-        <button class="item-card ${selected}" data-type="${cat}" data-id="${item.id}" type="button">
-          <div class="item-thumb">
-            <svg viewBox="0 0 64 60" xmlns="http://www.w3.org/2000/svg">${thumbSvg}</svg>
-          </div>
-          <div class="item-name">${item.name}</div>
-        </button>
-      `;
+    if(cat==="face") return renderFacePanel();
+    const map = {sets:D.SETS, pose:D.POSES, scene:D.SCENES, dress:D.DRESSES, top:D.TOPS,
+      bottom:D.BOTTOMS,hair:D.HAIRS,headwear:D.HEADWEAR,handheld:D.HANDHELD,bag:D.BAGS,shoes:D.SHOES};
+    els.wardrobeList.innerHTML = map[cat].map(item=>{
+      const active = cat==="sets" ? isSetActive(item) : cat==="scene" ? D.SCENES[state.sceneIndex]===item :
+        cat==="pose" ? item.id===state.pose : state.outfit[cat]===item.id;
+      return '<button type="button" aria-pressed="'+active+'" data-type="'+(cat==="sets"?"set":cat)+'" data-id="'+item.id+
+        '" class="item-card '+(active?'selected':'')+'" style="--wash:'+(item.tint ? item.tint+'66':'#f6e8ff')+'">'+
+        '<div class="item-thumb">'+preview(cat,item)+'</div><div class="item-name">'+item.name+'</div></button>';
     }).join("");
   }
 
@@ -444,7 +459,7 @@
       state.pose = "classic";
     } else {
       if (s.hairColor) state.face.hairColor = s.hairColor;
-      if (s.pose) state.pose = s.pose;
+      state.pose = s.pose || "classic";
     }
     const sceneIdx = D.SCENES.findIndex((sc) => sc.id === s.scene);
     if (sceneIdx >= 0) state.sceneIndex = sceneIdx;
@@ -533,25 +548,29 @@
   function takeSnapshot() {
     playShutter();
     els.layerEffects.innerHTML = "";
+    const sceneName = D.SCENES[state.sceneIndex].name;
+    const castle = !terrace.hidden;
     Promise.all([
-      svgToImage(els.sceneSvg, 640, 920),
-      svgToImage(els.charSvg, 560, 840)
+      svgToImage(els.sceneSvg, 960, 1440),
+      svgToImage(els.charSvg, 900, 1272),
+      castle ? terrace.decode() : null
     ])
       .then(([sceneImg, charImg]) => {
         const canvas = document.createElement("canvas");
-        canvas.width = 640;
-        canvas.height = 920;
+        canvas.width = 960;
+        canvas.height = 1440;
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = "#fff0f7";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(sceneImg, 0, 0, 640, 920);
-        ctx.drawImage(charImg, 40, 48, 560, 840);
+        if(castle) ctx.drawImage(terrace,0,0,960,1440);
+        ctx.drawImage(sceneImg, 0, 0, 960, 1440);
+        ctx.drawImage(charImg, 30, 90, 900, 1272);
 
         const dataUrl = canvas.toDataURL("image/png");
         els.photoPreview.src = dataUrl;
         els.btnDownloadPhoto.href = dataUrl;
-        const sceneName = D.SCENES[state.sceneIndex].name;
-        els.photoCaption.textContent = `✨ 小公主换装屋 · ${sceneName} ✨`;
+
+        els.photoCaption.textContent = `✨ 星愿公主 · ${sceneName} ✨`;
         els.photoModal.classList.remove("hidden");
       })
       .catch(() => {
@@ -585,7 +604,12 @@
     const card = e.target.closest(".item-card");
     if (!card) return;
     const { type, id } = card.dataset;
-    if (type === "set") {
+    if (type === "scene") {
+      state.sceneIndex = D.SCENES.findIndex(s => s.id === id);
+      renderStage();
+      renderWardrobeList();
+      playMagic();
+    } else if (type === "set") {
       applySet(id, false);
     } else if (type === "pose") {
       state.pose = id;
@@ -611,13 +635,15 @@
   els.btnScene.addEventListener("click", () => {
     state.sceneIndex = (state.sceneIndex + 1) % D.SCENES.length;
     renderStage();
+    if(state.activeCategory==="scene") renderWardrobeList();
     playPop();
     showToast(`${D.SCENES[state.sceneIndex].icon} 切换到「${D.SCENES[state.sceneIndex].name}」`);
   });
 
   els.btnSound.addEventListener("click", () => {
     state.soundEnabled = !state.soundEnabled;
-    els.btnSound.textContent = state.soundEnabled ? "🔊" : "🔇";
+    els.btnSound.innerHTML = badge(state.soundEnabled ? "sound" : "mute");
+    els.btnSound.setAttribute("aria-pressed",String(state.soundEnabled));
     if (state.soundEnabled) playPop();
     showToast(state.soundEnabled ? "🔊 音效已开启" : "🔇 音效已静音");
   });
@@ -635,7 +661,7 @@
   });
 
   // 初始化
+  renderStage();
   renderCategoryTabs();
   renderWardrobeList();
-  renderStage();
 })();

@@ -1,177 +1,57 @@
-:root {
-  --bg-outer: #ffeef6;
-  --bg-card: #ffffff;
-  --ink: #4a3340;
-  --pink: #ff6b9d;
-  --pink-soft: #ffe0ec;
-  --blue: #52b2ff;
-  --blue-soft: #e0f3ff;
-  --yellow: #ffc845;
-  --yellow-soft: #fff5d1;
-  --purple: #9d7bff;
-  --purple-soft: #efe9ff;
-  --border: #f3d5e5;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --shadow-sm: 0 3px 0 rgba(74, 51, 64, 0.1);
-  --shadow-md: 0 8px 24px rgba(186, 102, 148, 0.16);
-}
-
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  touch-action: manipulation;
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Rounded Mplus 1c", sans-serif;
-  background: radial-gradient(circle at top, #fff6fb 0%, #ffe6f2 100%);
-  color: var(--ink);
-}
-
-.app-shell {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 100%;
-  height: 100dvh;
-  margin: 0 auto;
-  background: #fffafd;
-  position: relative;
-}
-
-/* 顶部栏 */
-.top-bar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: max(8px, env(safe-area-inset-top)) 12px 8px;
-  background: linear-gradient(90deg, #ff9bc1 0%, #ffb7d1 50%, #ffd59e 100%);
-  border-bottom: 3px solid #fff;
-  box-shadow: 0 2px 10px rgba(255, 107, 157, 0.2);
-  z-index: 10;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.brand-icon {
-  font-size: 22px;
-  filter: drop-shadow(0 2px 2px rgba(74, 51, 64, 0.18));
-}
-
-.brand-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-  color: #ffffff;
-  text-shadow: 0 2px 0 rgba(168, 52, 102, 0.35);
-  letter-spacing: 0.5px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pill-btn, .icon-btn {
-  border: 2.5px solid #ffffff;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.12s ease, background 0.15s ease;
-  box-shadow: var(--shadow-sm);
-}
-
-.pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 13px;
-}
-
-.icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-}
-
-.pill-btn:active, .icon-btn:active {
-  transform: scale(0.92);
-}
-
-/* 主体：经典左右分区 */
-.main-area {
-  flex: 1 1 auto;
-  display: flex;
-  min-height: 0;
-  overflow: hidden;
-  padding: 8px;
-  gap: 8px;
-}
-
-/* 左侧舞台 */
-.stage-panel {
-  flex: 1 1 60%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.stage-viewport {
-  flex: 1 1 auto;
-  min-height: 0;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-lg);
-  border: 3px solid #ffffff;
-  box-shadow: inset 0 0 0 2px var(--border), var(--shadow-md);
-  overflow: hidden;
-  background: radial-gradient(circle at center, #fff7fb 0%, #ffe6f2 100%);
-}
-
-#scene-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 1;
-}
-
-#char-svg {
-  position: relative;
-  z-index: 2;
-  width: 92%;
-  height: 92%;
-  max-width: 92%;
-  max-height: 92%;
-  display: block;
-}
-
-/* 换装弹跳动画 */
+:root{--ink:#573556;--pink:#c14483;--pink-soft:#ffe3f0;--blue-soft:#eee5ff;--edge:#f7d397;--book:clamp(138px,37vw,610px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden;background:#27184e}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;padding:0;touch-action:manipulation;background:none}
+button:active{transform:scale(.94)}
+button:focus-visible,a:focus-visible{outline:3px solid #7955af;outline-offset:-3px}
+.main-area{display:grid;grid-template-columns:minmax(0,1fr) var(--book);height:100vh;height:100dvh;overflow:hidden}
+.stage-panel,.stage-viewport{min-width:0;min-height:0;position:relative;isolation:isolate;height:100%}
+.stage-viewport{display:grid;place-items:center;padding:calc(66px + env(safe-area-inset-top)) 0 calc(76px + env(safe-area-inset-bottom));overflow:hidden;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#scene-svg,#terrace,.dust,.stage-viewport:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#terrace{object-fit:cover;object-position:30% 47%}
+.stage-viewport:after{content:"";background:linear-gradient(#281343a8,transparent 19%,transparent 77%,#30134a94);box-shadow:inset -8px 0 25px #2a0d4933}
+#char-svg{width:100%;height:100%;position:relative;z-index:1;filter:drop-shadow(0 5px 5px #51195a38)}
+.dust{z-index:1}
+.dust i{position:absolute;opacity:0;background:#fff6be;border-radius:100%;box-shadow:0 0 7px 2px #ffdc72;animation:float 5s ease-in-out infinite}
+@keyframes float{45%{opacity:1}100%{transform:translate(13px,-90px)}}
+.top-bar,.top-actions,.brand,.pill-btn,.icon-btn,.stage-controls,.action-btn,.cat-tab,.wardrobe-heading{display:flex;align-items:center;justify-content:center}
+.top-bar{position:absolute;z-index:3;top:calc(15px + env(safe-area-inset-top));left:calc(4% + env(safe-area-inset-left));right:4%;justify-content:space-between;gap:10px;color:#fff4ce}
+.brand{gap:7px;filter:drop-shadow(0 2px 3px #481847)}
+.brand-icon{width:clamp(36px,4vw,58px);transform:rotate(-14deg)}
+.brand-title,.wardrobe-heading{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900}
+.brand-title{font-size:clamp(23px,2.5vw,42px);margin:0;letter-spacing:.09em}
+.top-actions{gap:10px}
+.pill-btn,.icon-btn{min-height:44px;border-radius:50px;border:1.5px solid #ffdf9a;background:#39205cbf;box-shadow:inset 0 0 0 3px #ffffff16,0 3px 10px #38183938;font-weight:bold}
+.pill-btn{gap:7px;padding:0 14px}
+.pill-btn:after{content:'›';font-size:21px}
+.icon-btn{width:44px}
+#scene-icon,.icon-btn svg{width:26px}
+button svg,.brand svg{display:block;width:100%;pointer-events:none}
+.stage-controls{position:absolute;bottom:calc(17px + env(safe-area-inset-bottom));width:100%;gap:clamp(7px,1.5vw,26px);padding:0 6px 0 calc(6px + env(safe-area-inset-left))}
+.action-btn{background:linear-gradient(#fffdf1,#ffebd4);box-shadow:inset 0 0 0 2px white,0 3px #af675c,0 5px 12px #39183d55;border:2px solid #ffda90;gap:6px;padding:8px clamp(10px,1.6vw,28px);border-radius:40px;font-weight:800;font-size:clamp(14px,1.3vw,20px)}
+.tool-icon{width:clamp(27px,2.6vw,39px)}
+.btn-purple{background:linear-gradient(#fe97bd,#c03b82);color:white;box-shadow:inset 0 0 0 2px #ffffff50,0 3px #872d68,0 5px 12px #39183d55}
+.toast-badge{position:absolute;bottom:16%;z-index:5;max-width:94%;text-align:center;pointer-events:none;opacity:0;color:white;font-size:14px;background:#431e57dd;padding:8px 15px;border-radius:30px;transition:opacity .24s}
+.toast-badge.show{opacity:1}
+.wardrobe-panel{min-height:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0;background:linear-gradient(140deg,#fff9ee,#fff3f6 50%,#f4e8ff);border-left:4px double #dfa646;box-shadow:-3px 0 #fff0c2,-5px 0 12px #5b26493d;z-index:2}
+.wardrobe-heading{gap:12px;margin:0;padding:16px 0 10px;letter-spacing:.16em;font-size:clamp(17px,1.85vw,28px);color:#794374}
+.wardrobe-heading i{width:14%;height:1.5px;background:linear-gradient(90deg,transparent,#d8924d);position:relative}
+.wardrobe-heading i:after{content:"";position:absolute;right:0;width:7px;height:7px;background:#e9a85f;transform:translateY(-40%) rotate(45deg)}
+.wardrobe-heading i:last-child{transform:scaleX(-1)}
+.category-tabs,.wardrobe-list{display:grid;padding:10px clamp(8px,1.4vw,24px);gap:clamp(6px,.8vw,14px)}
+.category-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-top:0;border-bottom:1px solid #e5bc91;box-shadow:0 4px 10px #6a2b640c}
+.cat-tab{flex-direction:column;font-weight:bold;gap:2px;font-size:clamp(13px,1.05vw,17px);padding:6px 0;border-radius:16px;min-height:44px}
+.cat-icon{width:clamp(26px,2.5vw,39px)}
+.cat-tab.active{color:#fff;background:linear-gradient(145deg,#cc73b1,#8854af);box-shadow:inset 0 0 0 2px #ffdd99,0 3px 7px #a645822d}
+.wardrobe-list{flex:1;overflow:auto;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:16px 28px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e7b2c7 transparent}
+.item-card{position:relative;border-radius:22px;border:2px solid #efcfce;background:linear-gradient(160deg,#fff 5%,var(--wash,#f6e8ff) 95%);box-shadow:0 3px 0 #edd5dc,inset 0 0 0 3px #fff;display:flex;flex-direction:column;align-items:center;padding:5% 3% 8%;gap:3px}
+.item-card.selected{border-color:#cc4785;box-shadow:0 3px 0 #dc90aa,inset 0 0 0 2px #ffda8c}
+.item-card.selected:after{content:'✓';position:absolute;top:3px;right:3px;background:#c53878;border:2px solid #fff8dc;color:white;border-radius:50%;width:22px;line-height:22px;font-size:15px;font-weight:900}
+.item-thumb{width:96%;aspect-ratio:1.1;display:grid;place-items:center;position:relative}
+.item-thumb svg,.item-thumb img{position:absolute;width:100%;height:100%;object-fit:cover;filter:drop-shadow(0 3px 2px #65406425)}
+.item-thumb img,.item-thumb .landscape{border-radius:16px;overflow:hidden}
+.item-name{font-size:clamp(13px,1.12vw,18px);font-weight:bold;line-height:1.4}
+@media(hover:hover){.cat-tab:hover:not(.active){background:#f7e1ef}.item-card:hover{border-color:#cf6799;transform:translateY(-2px)}}
 #character-root {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -262,213 +142,6 @@ html, body {
   50% { transform: translateX(6px); opacity: 1; }
 }
 
-/* 气泡提示 */
-.toast-badge {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-12px);
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid var(--pink);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-  box-shadow: var(--shadow-sm);
-  opacity: 0;
-  pointer-events: none;
-  white-space: nowrap;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.toast-badge.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* 舞台底部按钮 */
-.stage-controls {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  padding-bottom: max(2px, env(safe-area-inset-bottom));
-}
-
-.action-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 7px 2px;
-  border-radius: var(--radius-md);
-  border: 2.5px solid #ffffff;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.12s ease;
-}
-
-.action-btn span:first-child {
-  font-size: 17px;
-  line-height: 1;
-}
-
-.action-btn:active {
-  transform: scale(0.92);
-}
-
-.btn-pink { background: var(--pink-soft); }
-.btn-blue { background: var(--blue-soft); }
-.btn-yellow { background: var(--yellow-soft); }
-.btn-purple { background: var(--purple-soft); }
-
-/* 右侧竖向衣橱栏 */
-.wardrobe-panel {
-  flex: 0 0 38%;
-  min-width: 128px;
-  max-width: 190px;
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border-radius: var(--radius-lg);
-  border: 3px solid var(--border);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-
-/* 分类标签（2列大按钮网格，小朋友容易点中） */
-.category-tabs {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  padding: 6px;
-  background: #fff5fa;
-  border-bottom: 2px solid var(--border);
-}
-
-.cat-tab {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 6px 2px;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  background: #ffffff;
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.14s ease;
-}
-
-.cat-tab .cat-icon {
-  font-size: 14px;
-}
-
-.cat-tab.active {
-  background: var(--pink);
-  color: #ffffff;
-  border-color: #ff4785;
-  box-shadow: 0 2px 0 rgba(190, 42, 98, 0.25);
-}
-
-.cat-tab:active {
-  transform: scale(0.94);
-}
-
-/* 竖向单列衣橱格子（致敬手绘草图！） */
-.wardrobe-list {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 8px 7px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.wardrobe-list::-webkit-scrollbar {
-  width: 5px;
-}
-
-.wardrobe-list::-webkit-scrollbar-thumb {
-  background: #f0bfd5;
-  border-radius: 999px;
-}
-
-.item-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 7px 6px;
-  min-height: 92px;
-  border-radius: 14px;
-  border: 2.5px solid #f2dce8;
-  background: linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
-  cursor: pointer;
-  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.item-card:active {
-  transform: scale(0.95);
-}
-
-.item-card.selected {
-  border-color: var(--pink);
-  background: linear-gradient(180deg, #fff4f8 0%, #ffe6f0 100%);
-  box-shadow: 0 0 0 2px rgba(255, 107, 157, 0.25);
-}
-
-.item-card.selected::after {
-  content: "✓";
-  position: absolute;
-  top: 5px;
-  right: 6px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: var(--pink);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.item-thumb {
-  width: 64px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.item-thumb svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.item-name {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  text-align: center;
-  line-height: 1.2;
-}
-
-/* 捏脸专区样式 */
 .face-section {
   background: #fff9fc;
   border: 2px solid #f4d9e8;
@@ -683,169 +356,86 @@ html, body {
   0% { opacity: 1; transform: translateY(0) rotate(0deg); }
   100% { opacity: 0; transform: translateY(240px) rotate(360deg); }
 }
-
-/* iPad 竖屏适配 (700px - 1023px) */
-@media (min-width: 700px) {
-  .app-shell {
-    max-width: 100%;
-    height: 100dvh;
-    border-radius: 0;
-    border: none;
-  }
-
-  .top-bar {
-    padding: max(12px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 12px max(18px, env(safe-area-inset-left));
-  }
-
-  .brand-icon { font-size: 26px; }
-  .brand-title { font-size: 21px; }
-  .pill-btn { padding: 8px 16px; font-size: 15px; gap: 6px; }
-  .icon-btn { width: 42px; height: 42px; font-size: 20px; }
-
-  .main-area {
-    padding: 14px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-    gap: 14px;
-  }
-
-  .stage-panel {
-    flex: 1 1 56%;
-    gap: 12px;
-  }
-
-  .stage-controls {
-    gap: 10px;
-  }
-
-  .action-btn {
-    padding: 12px 6px;
-    font-size: 14px;
-    border-radius: 16px;
-    gap: 4px;
-  }
-
-  .action-btn span:first-child {
-    font-size: 22px;
-  }
-
-  .wardrobe-panel {
-    flex: 0 0 44%;
-    max-width: 440px;
-  }
-
-  .category-tabs {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 10px;
-  }
-
-  .cat-tab {
-    padding: 9px 4px;
-    font-size: 13px;
-    border-radius: 12px;
-  }
-
-  .cat-tab .cat-icon {
-    font-size: 16px;
-  }
-
-  .wardrobe-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    align-content: start;
-    gap: 10px;
-    padding: 12px;
-  }
-
-  .item-card {
-    min-height: 112px;
-    padding: 10px 8px;
-    border-radius: 16px;
-  }
-
-  .item-thumb {
-    width: 74px;
-    height: 70px;
-  }
-
-  .item-name {
-    font-size: 14px;
-  }
-
-  .face-section {
-    grid-column: 1 / -1;
-    padding: 10px;
-  }
-
-  .face-section-title {
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-
-  .swatch-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-  }
-
-  .face-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .face-card {
-    padding: 8px 4px;
-  }
-
-  .face-card svg {
-    width: 52px;
-    height: 30px;
-  }
-
-  .face-card span {
-    font-size: 12px;
-  }
+.face-section{grid-column:1/-1}
+.face-section-title,.face-card span{font-size:14px}
+.swatch-grid,.face-grid{grid-template-columns:repeat(auto-fit,minmax(50px,1fr))}
+.swatch-btn{max-width:54px;justify-self:center}
+.modal-card{max-height:98dvh;overflow:auto}
+#photo-preview{-webkit-user-select:auto;user-select:auto}
+@media (min-aspect-ratio:6/5){
+  #terrace{object-fit:fill}
 }
+@media(min-aspect-ratio:17/10){
+  :root{--book:42vw}
+  #terrace{height:118%;top:-8%}
+  .wardrobe-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .wardrobe-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .action-btn{flex-direction:column;gap:1px;min-width:65px;border-radius:20px;padding:5px 8px}
+  .stage-viewport{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media(max-width:880px){
+  .category-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .top-bar{flex-direction:column;gap:6px;top:calc(9px + env(safe-area-inset-top))}
+  .stage-viewport{padding-top:calc(98px + env(safe-area-inset-top))}
+}
+@media(max-aspect-ratio:4/5){
+  #terrace{object-fit:fill;top:6%;height:88%;mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 94%,transparent)}
+  .stage-viewport{background:linear-gradient(#292158 20%,#834277)}
+}
+@media(max-width:640px){
+  :root{--book:clamp(134px,36vw,195px)}
+  .category-tabs{grid-template-columns:repeat(3,minmax(0,1fr));padding:0 2px 6px;gap:2px}
+  .cat-tab{font-size:12px;line-height:1.1;padding:3px 0;border-radius:12px}
+  .cat-icon{width:24px}
+  .wardrobe-list{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+  .item-thumb{max-height:104px}
+  .wardrobe-heading{font-size:16px;padding:10px 0 6px;gap:4px}
+  .action-btn{min-width:0;flex:1;max-width:65px;gap:2px;font-size:12px;padding:6px 0;border-radius:16px}
+  .stage-controls{gap:4px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .pill-btn{font-size:13px;padding:0 8px;gap:4px}
+  .pill-btn,.icon-btn{min-height:40px}
+  .icon-btn{width:40px}
+  .swatch-grid,.face-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .face-section-title,.face-card span{font-size:11px}
+  .face-card svg{width:34px}
+  .item-name{font-size:12px}
 
-/* iPad 横屏与大屏适配 (>= 1024px) */
-@media (min-width: 1024px) {
-  .app-shell {
-    max-width: 1440px;
-  }
-
-  .stage-panel {
-    flex: 1 1 52%;
-  }
-
-  .wardrobe-panel {
-    flex: 0 0 48%;
-    max-width: 620px;
-  }
-
-  .category-tabs {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-    padding: 10px 12px;
-  }
-
-  .wardrobe-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    padding: 14px;
-  }
-
-  .item-card {
-    min-height: 120px;
-  }
-
-  .item-thumb {
-    width: 80px;
-    height: 76px;
-  }
-
-  .swatch-grid {
-    grid-template-columns: repeat(8, 1fr);
-  }
-
-  .face-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
+}
+@media(max-height:570px) and (orientation:landscape){
+  :root{--book:42vw}
+  .wardrobe-heading{display:none}
+  .category-tabs{grid-template-columns:repeat(6,minmax(0,1fr));padding:2px;gap:1px}
+  .cat-icon,.tool-icon{width:22px}
+  .cat-tab,.action-btn{font-size:11px;padding:3px 0}
+  .wardrobe-list{grid-template-columns:repeat(3,minmax(0,1fr));padding:7px;gap:6px}
+  .item-name{font-size:11px}
+  .top-bar{flex-direction:row;top:4px}
+  .brand-title{font-size:16px}
+  .brand-icon{width:26px}
+  .pill-btn,.icon-btn{font-size:12px;min-height:34px}
+  .action-btn{flex-direction:row;min-width:56px;gap:2px}
+  .stage-controls{bottom:calc(6px + env(safe-area-inset-bottom))}
+  .stage-viewport{padding-block:40px calc(45px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dust,#layer-effects{display:none}}
+html,body{scrollbar-width:none}
+#terrace[hidden]{display:none}
+@media(max-width:640px) and (orientation:portrait){
+  #terrace{top:15%;height:min(70%,138vw);width:114%;left:-7%}
+  #char-svg{transform:translateY(clamp(0px,calc(50dvh - 102px - (100vw - var(--book)) * .71),4dvh))}
+}
+@media(max-width:355px){
+  .top-actions{gap:4px}
+  .action-btn{font-size:11px}
+}
+@media(max-width:640px) and (orientation:portrait) and (max-height:680px){
+  .top-bar{gap:2px}
+  #terrace{height:78%;top:10%}
+  .stage-viewport{padding-top:calc(88px + env(safe-area-inset-top));padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+}
+@media(min-width:641px) and (max-width:880px) and (orientation:landscape){
+  .top-bar{flex-direction:row}
+  .stage-viewport{padding-top:calc(61px + env(safe-area-inset-top))}
 }
