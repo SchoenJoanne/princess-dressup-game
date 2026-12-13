@@ -1,215 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>星愿公主 · 小公主换装屋</title>
-  <link rel="stylesheet" href="style.css?v=20261213-1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#382042">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>星愿公主 · 电影换装屋</title>
+  <link rel="preload" as="image" href="art/rose.webp">
+  <link rel="preload" as="image" href="art/palace.webp">
+  <link rel="stylesheet" href="film.css?v=13b">
 </head>
 <body>
-  <div class="app-shell">
-
-    <main class="main-area">
-      <!-- 左侧：展示舞台 -->
-      <section class="stage-panel" aria-label="换装舞台">
-        <div class="stage-viewport" id="stage-viewport">
-          <header class="top-bar">
-      <div class="brand">
-        <span class="brand-icon"></span>
-        <h1 class="brand-title">星愿公主</h1>
+  <main>
+    <section id="studio" aria-label="公主舞台">
+      <canvas id="stage" aria-label="换装预览"></canvas>
+      <canvas id="magic" aria-hidden="true"></canvas>
+      <header>
+        <h1>
+          <svg viewBox="0 0 60 48" aria-hidden="true">
+            <defs><linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#fffbd2"/><stop offset=".6" stop-color="#ffc656"/><stop offset="1" stop-color="#fff4b5"/></linearGradient></defs>
+            <path d="M4 13Q25 34 30 4Q35 34 56 13L49 36Q30 29 11 36Z" fill="url(#metal)" stroke="#fff4c3" stroke-width="2"/>
+            <path d="M12 41Q30 35 48 41" fill="none" stroke="#ffdd83" stroke-width="4" stroke-linecap="round"/>
+            <path fill="#d32b78" stroke="#fffbda" stroke-width="1.6" d="M30 13Q44 23 30 31Q16 23 30 13"/>
+            <g fill="#fffbd1"><circle cx="4" cy="12" r="3.5"/><circle cx="30" cy="4" r="3.5"/><circle cx="56" cy="12" r="3.5"/><circle cx="29" cy="19" r="2"/></g>
+          </svg>星愿公主
+        </h1>
+        <button id="classic" title="经典版 · 自由捏脸、动作和单品">经典版</button>
+        <button id="sound" aria-label="音效" aria-pressed="true"></button>
+      </header>
+      <div id="tools">
+        <button id="undo" disabled>撤回</button>
+        <button id="shuffle">随机</button>
+        <button id="burst">魔法</button>
+        <button id="capture">拍照</button>
       </div>
-      <div class="top-actions">
-        <button id="btn-scene" class="pill-btn" type="button" aria-label="切换背景">
-          <span id="scene-icon"></span>
-          <span id="scene-label">月光城堡</span>
-        </button>
-        <button id="btn-sound" class="icon-btn" type="button" aria-label="音效开关" title="音效开关">
-
-        </button>
-      </div>
-    </header>
-          <img id="terrace" src="terrace.webp" alt="" />
-          <div class="dust" aria-hidden="true"></div>
-          <!-- 底层：独立场景背景 SVG，使用 slice 100% 铺满舞台，绝无上下白边 -->
-          <svg id="scene-svg" viewBox="0 0 320 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sky-rainbow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fff0f7" />
-                <stop offset="55%" stop-color="#e8f7ff" />
-                <stop offset="100%" stop-color="#fff8e1" />
-              </linearGradient>
-              <linearGradient id="sky-bedroom" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2e2a5c" />
-                <stop offset="55%" stop-color="#4e438a" />
-                <stop offset="100%" stop-color="#f7d6e6" />
-              </linearGradient>
-              <linearGradient id="sky-beach" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#69d2ff" />
-                <stop offset="58%" stop-color="#b8f0ff" />
-                <stop offset="100%" stop-color="#ffe599" />
-              </linearGradient>
-              <linearGradient id="sky-ballroom" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#5c2a7a" />
-                <stop offset="55%" stop-color="#9e4fa8" />
-                <stop offset="100%" stop-color="#ffd6eb" />
-              </linearGradient>
-              <linearGradient id="sky-candy" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffe3f1" />
-                <stop offset="55%" stop-color="#fff0d9" />
-                <stop offset="100%" stop-color="#d8f8ff" />
-              </linearGradient>
-              <linearGradient id="sky-forest" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1b4332" />
-                <stop offset="55%" stop-color="#40916c" />
-                <stop offset="100%" stop-color="#b7e4c7" />
-              </linearGradient>
-              <linearGradient id="sky-mermaid" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0ea5e9" />
-                <stop offset="55%" stop-color="#38bdf8" />
-                <stop offset="100%" stop-color="#a5f3fc" />
-              </linearGradient>
-              <linearGradient id="sky-winter" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3b82f6" />
-                <stop offset="55%" stop-color="#93c5fd" />
-                <stop offset="100%" stop-color="#eff6ff" />
-              </linearGradient>
-              <linearGradient id="sky-garden" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9be2ff" />
-                <stop offset="55%" stop-color="#dcfce7" />
-                <stop offset="100%" stop-color="#fef9c3" />
-              </linearGradient>
-              <linearGradient id="sky-bloom" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#a5f3fc" />
-                <stop offset="48%" stop-color="#fef08a" />
-                <stop offset="100%" stop-color="#bbf7d0" />
-              </linearGradient>
-            </defs>
-            <g id="layer-scene"></g>
-          </svg>
-
-          <!-- 顶层：独立人物 SVG，viewBox 严格以人物几何中心 (x=150) 对称裁剪，使用 meet 绝对居中 -->
-          <svg id="char-svg" viewBox="0 -4 300 424" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skin-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop id="skin-stop-1" offset="0%" stop-color="#ffe6d5" />
-                <stop id="skin-stop-2" offset="100%" stop-color="#ffd2b8" />
-              </linearGradient>
-            </defs>
-
-            <defs id="royal-defs"></defs>
-            <g id="character-root">
-              <!-- 脚底阴影 -->
-              <ellipse cx="150" cy="398" rx="52" ry="10" fill="rgba(90, 62, 92, 0.16)" />
-
-              <!-- 整体身体姿态组 -->
-              <g id="pose-body">
-                <!-- 1. 后发（随头部一起摆动） -->
-                <g id="layer-back-hair"></g>
-
-                <!-- 2. 左臂组（动态路径，玩偶自动跟随手部坐标） -->
-                <g id="pose-arm-left">
-                  <g id="arm-left-shape"></g>
-                  <g id="layer-handheld"></g>
-                </g>
-
-                <!-- 3. 右臂组（动态路径，包包自动跟随手部坐标） -->
-                <g id="pose-arm-right">
-                  <g id="arm-right-shape"></g>
-                  <g id="layer-bag"></g>
-                </g>
-
-                <!-- 4. 双腿与躯干 -->
-                <g id="layer-body">
-                  <rect x="122" y="265" width="20" height="117" rx="10" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
-                  <rect x="158" y="265" width="20" height="117" rx="10" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
-                  <path d="M140 135L140 156Q139 163 122 168L127 213L119 268Q150 277 181 268L173 213L178 168Q161 163 160 156L160 135Z" fill="url(#skin-grad)" stroke="#a8584e" stroke-width="1.5" />
-                  <path d="M140 144Q150 148 160 144V155Q150 160 140 155" fill="#a8524a44"/>
-                </g>
-
-                <!-- 5. 鞋子/袜子 -->
-                <g id="layer-shoes"></g>
-
-                <!-- 6. 下装 -->
-                <g id="layer-bottom"></g>
-
-                <!-- 7. 上衣 -->
-                <g id="layer-top"></g>
-
-                <!-- 8. 连衣裙/套装礼服 -->
-                <g id="layer-dress"></g>
-
-                <g id="layer-sleeves"></g>
-                <!-- 9. 头部组（脸、五官、前发、头饰一起歪头联动） -->
-                <g id="pose-head">
-                  <g id="portrait"></g>
-                  <g id="layer-eyes" class="eyes-group"></g>
-                  <g id="layer-brows"></g>
-                  <g id="layer-mouth"></g>
-                  <g id="layer-front-hair"></g>
-                  <g id="layer-headwear"></g>
-                </g>
-
-                <!-- 10. 动作专属特效层（打呼噜 Zzz/呼噜泡、游泳水花等） -->
-                <g id="layer-pose-fx"></g>
-              </g>
-            </g>
-
-            <!-- 撒花/星星特效层 -->
-            <g id="layer-effects"></g>
-          </svg>
-
-          <!-- 换装气泡提示 -->
-          <div id="toast-badge" class="toast-badge" aria-live="polite"></div>
-        </div>
-
-        <!-- 舞台底部趣味按钮 -->
-        <div class="stage-controls">
-          <button id="btn-random" class="action-btn btn-pink" type="button">
-            <span class="tool-icon"></span><span>随机</span>
-          </button>
-          <button id="btn-reset" class="action-btn btn-blue" type="button">
-            <span class="tool-icon"></span><span>原画</span>
-          </button>
-          <button id="btn-confetti" class="action-btn btn-yellow" type="button">
-            <span class="tool-icon"></span><span>撒花</span>
-          </button>
-          <button id="btn-photo" class="action-btn btn-purple" type="button">
-            <span class="tool-icon"></span><span>拍照</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 右侧：竖向衣橱栏 -->
-      <aside class="wardrobe-panel" aria-label="装扮衣橱">
-        <h2 class="wardrobe-heading"><i></i>魔法衣橱<i></i></h2>
-        <nav class="category-tabs" id="category-tabs" role="tablist" aria-label="装扮分类"></nav>
-        <div class="wardrobe-list" id="wardrobe-list" role="tabpanel"></div>
-      </aside>
-    </main>
-  </div>
-
-  <!-- 拍照留念弹窗 -->
-  <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="photo-title">我的星愿纪念卡</h2>
-        <button id="btn-close-modal" class="close-btn" type="button" aria-label="关闭">✕</button>
-      </div>
-      <div class="polaroid-frame">
-        <img id="photo-preview" alt="换装纪念照" />
-        <p class="polaroid-caption" id="photo-caption">✨ 我的可爱穿搭 ✨</p>
-      </div>
-      <div class="modal-actions">
-        <a id="btn-download-photo" class="primary-btn" download="小公主换装纪念照.png">保存图片</a>
-        <button id="btn-modal-ok" class="secondary-btn" type="button">继续换装</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="items.js?v=20261213-1"></script>
-  <script src="royal.js?v=20261213-1"></script>
-  <script src="icons.js?v=20261213-1"></script>
-  <script src="app.js?v=20261213-1"></script>
+      <p id="status" role="status">正在打开衣橱…</p>
+    </section>
+    <aside>
+      <h2><i></i>魔法衣橱<i></i></h2>
+      <nav aria-label="衣橱分类"></nav>
+      <div id="rack" aria-label="可选装扮"></div>
+    </aside>
+  </main>
+  <dialog id="album">
+    <h2>星愿纪念照</h2>
+    <img id="print" alt="换装纪念照">
+    <div><button id="back">继续换装</button><a id="save" download="星愿公主.png">保存图片</a></div>
+  </dialog>
+  <script src="film.js?v=13b"></script>
 </body>
 </html>
