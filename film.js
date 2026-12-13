@@ -4,6 +4,8 @@
   const stage = $('#stage'), magic = $('#magic'), rack = $('#rack');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const glyphs = {
+    top:'M8 4Q12 10 16 4l6 4-3 5-2-1v9H7v-9l-2 1-3-5z',
+    bottom:'M6 3h12l2 18h-6l-2-11-2 11H4zM6 6h12',
     set: 'M3 7l5 5 4-9 4 9 5-5-2 12H5zM6 16h12',
     dress: 'M8 3q4 6 8 0l-2 7q5 3 7 10-9 3-18 0 2-7 7-10zM10 10h4M9 14l-2 6M15 14l2 6',
     hair: 'M12 4C5 3 4 10 5 14q0 5-3 5 4 3 8 0M12 4C19 3 20 10 19 14q0 5 3 5-4 3-8 0M7 11q5-1 6-4l4 4c0 10-10 10-10 0zM9 4q3-6 6 0',
@@ -18,7 +20,8 @@
   };
   const icon = id => '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[id]+'"/></svg>';
   const tabs = {set:'套装',dress:'服装',hair:'发型',friend:'伙伴',room:'场景'};
-  const places = ['水晶舞厅','玫瑰花园','星梦卧室','冰雪城堡','珍珠宫殿','阳光沙滩','月亮天台','向日葵田'];
+  const dailyTabs = {set:'套装',top:'上衣',bottom:'下装',hair:'发型',friend:'伙伴',room:'场景'};
+  const places = ['水晶舞厅','玫瑰花园','星梦卧室','冰雪城堡','珍珠宫殿','阳光沙滩','月亮天台','向日葵田','甜点小街','樱花校园','阳光公园','阁楼画室'];
   const pals = ['独自出场','奶油猫','瞌睡鹿','布丁狗','小紫龙'];
 
   // 每张图集有两套造型。按各自的领口坐标和头发边界分层，保留手中道具。
@@ -35,11 +38,29 @@
     ['珍珠人鱼','珊瑚贝壳',4,'shell',0,830,406,285,200,533,'#b0e8ff'],
     ['海岛假日','爱心墨镜',5,'shell',830,1536,1150,282,937,1343,'#ffca95']
   ].map(([name,hair,room,sheet,left,right,x,y,a,b,wash],id)=>({name,hair,room,sheet,left,right,x,y,a,b,wash,id}));
+  // 日常衣柜的领口和腰线是两个独立锚点。左右手随上衣，鞋袜随下装。
+  const outfits = [
+    ['草莓周末','草莓短袖','星星牛仔裤','粉圈马尾',8,'day',0,544,306,282,305,459,'#ffbdd4'],
+    ['雏菊同学','雏菊开衫','学院格裙','发夹双辫',9,'day',544,1030,783,282,782,462,'#ffe19c'],
+    ['薄荷运动','云朵卫衣','紫运动裤','薄荷发带',10,'day',1030,1536,1278,282,1278,478,'#a4ebdd'],
+    ['小熊暖冬','小熊毛衣','灯芯绒裙','熊耳帽',11,'cozy',0,526,285,278,285,449,'#ffd6ae'],
+    ['海风假日','海军条纹衫','白色短裤','红结短发',5,'cozy',526,1016,773,278,771,453,'#bbdeff'],
+    ['蝴蝶舞会','紫花衬衣','星光纱裙','蝴蝶丸子头',11,'cozy',1016,1536,1272,278,1272,446,'#e6c2fe'],
+    ['樱桃球手','樱桃球衣','蓝百褶裙','棒球帽',9,'play',0,534,294,281,294,460,'#ffb7ae'],
+    ['向阳写生','牛仔衬衫','黄阔腿裤','小狗双辫',7,'play',534,1020,775,281,777,461,'#ffe58e'],
+    ['柠檬野餐','柠檬衬衣','红格长裙','波点发带',10,'play',1020,1536,1276,281,1276,458,'#ffc5af']
+  ].map(([name,top,bottom,hair,room,sheet,left,right,x,y,waistX,waistY,wash],id)=>
+    ({name,top,bottom,hair,room,sheet,left,right,x,y,waistX,waistY,wash,id}));
   const images = {};
   const asset = name => window.filmAssets?.[name] || 'art/'+name+'.webp';
-  const start = {dress:0,hair:0,friend:0,room:0};
-  let state={...start}, tab='set', ready=false, sound=true, audio, timer;
-  const history=[];
+  const closets = {
+    royal:{state:{dress:0,hair:0,friend:0,room:0},tab:'set',history:[]},
+    daily:{state:{top:0,bottom:0,hair:0,friend:0,room:8},tab:'set',history:[]}
+  };
+  let daily=false, state=closets.royal.state, history=closets.royal.history;
+  let tab='set', ready=false, sound=true, audio, timer;
+  const wardrobe=()=>daily?outfits:looks;
+  const sleepy=()=>!daily&&state.hair===7;
   function toast(message,delay=1200) {
     clearTimeout(timer);
     $('#status').textContent=message;
@@ -89,9 +110,56 @@
       piece(ctx,head,'head');
     }
   }
+  // 切线沿袖口与裙身的空隙经过。云朵卫衣、小熊毛衣、纱裙蝴蝶结单独描边。
+  function seam(l,side){
+    const edge=(dx,y)=>[l.waistX+side*dx,y];
+    if(l.id===2)return [edge(77,l.waistY),edge(90,495),edge(144,585)];
+    if(l.id===3)return [edge(75,l.waistY),edge(90,485),edge(141,585)];
+    if(l.id===5)return [edge(86,l.waistY),edge(side===1?101:86,455),edge(109,475),edge(169,585)];
+    return [edge(82,l.waistY),edge(147,585)];
+  }
+  function dailyPiece(ctx,l,part) {
+    ctx.save();
+    ctx.translate(-l.x,-l.y);
+    ctx.beginPath();
+    if(part==='hair')ctx.rect(l.left,0,l.right-l.left,l.y+1);
+    else if(part==='body')ctx.rect(l.left,l.y-2,l.right-l.left,1026-l.y);
+    else if(part==='top'){
+      ctx.moveTo(l.left,l.y-2);ctx.lineTo(l.right,l.y-2);
+      ctx.lineTo(l.right,585);
+      for(const p of seam(l,1).reverse())ctx.lineTo(...p);
+      const curve=[5,4,1,1,5,2,6,5,3][l.id];
+      ctx.lineTo(l.waistX+63,l.waistY-curve);
+      ctx.quadraticCurveTo(l.waistX,l.waistY+curve-1,l.waistX-63,l.waistY-curve);
+      for(const p of seam(l,-1))ctx.lineTo(...p);
+      ctx.lineTo(l.left,585);
+    } else if(part==='bottom'){
+      const x=l.waistX;
+      for(const p of seam(l,1))ctx.lineTo(...p);
+      ctx.lineTo(x+220,715);ctx.lineTo(x+220,1024);
+      ctx.lineTo(x-220,1024);ctx.lineTo(x-220,715);
+      for(const p of seam(l,-1).reverse())ctx.lineTo(...p);
+    } else ctx.rect(l.left,0,l.right-l.left,1024);
+    ctx.closePath();ctx.clip();
+    ctx.drawImage(images[l.sheet],0,0);
+    ctx.restore();
+  }
+  function everyday(ctx,top,head,bottom) {
+    if(top===bottom){
+      if(head===top)return dailyPiece(ctx,top,'set');
+      dailyPiece(ctx,top,'body');
+      return dailyPiece(ctx,head,'hair');
+    }
+    ctx.save();
+    ctx.translate(top.waistX-top.x-(bottom.waistX-bottom.x),top.waistY-top.y-(bottom.waistY-bottom.y)-8);
+    dailyPiece(ctx,bottom,'bottom');
+    ctx.restore();
+    dailyPiece(ctx,top,'top');
+    dailyPiece(ctx,head,'hair');
+  }
   // 四格场景和伙伴，取样向内收两像素以避免相邻图案渗色。
   function backdrop(ctx,id,w,h) {
-    const pic=images[id<4?'palace':'seas'], cell=pic.width/2;
+    const pic=images[['palace','seas','town'][Math.floor(id/4)]], cell=pic.width/2;
     const sw=cell*Math.min(1,w/h*1.23)-4;
     const sh=cell*Math.min(1,h/w*1.12)-4;
     const sx=id%2*cell+(cell-sw)/2, sy=(id>>1)%2*cell+(cell-sh)*.65;
@@ -113,16 +181,20 @@
     ctx.imageSmoothingEnabled=true;
     ctx.imageSmoothingQuality='high';
     backdrop(ctx,state.room,w,h);
-    const body=looks[state.dress],head=looks[state.hair];
-    const size=Math.min((h-top-base)*.97,w*(state.friend?1.06:1.19));
+    const body=daily?outfits[state.top]:looks[state.dress],head=wardrobe()[state.hair];
+    const bottom=outfits[state.bottom];
+    const size=Math.min((h-top-base)*.97,w*(daily?(state.friend?1.22:1.55):(state.friend?1.06:1.19)));
     const feet=h-base-Math.max(0,h-base-top-size)*.29;
-    const scale=size/1040;
+    const fullHeight=daily?body.waistY-body.y+1012-bottom.waistY+head.y+22-(body===bottom?0:8):1040;
+    const scale=size/fullHeight;
     const center=w/2+(state.friend?Math.min(w*.05,size*.06):0);
-    const cx=center+(body.x-(body.left+body.right)/2)*scale*.55;
-    const cy=feet-(1012-body.y)*scale;
-    shadow(ctx,center,feet-size*.018,size*(body.id===7?.17:.395),size*.052);
+    const cx=daily?center:center+(body.x-(body.left+body.right)/2)*scale*.55;
+    const cy=feet-(daily?fullHeight-head.y-22:1012-body.y)*scale;
+    shadow(ctx,center,feet-size*.018,size*(daily||body.id===7?.17:.395),size*.052);
     ctx.save();
-    ctx.translate(cx,cy);ctx.scale(scale,scale);doll(ctx,body,head);ctx.restore();
+    ctx.translate(cx,cy);ctx.scale(scale,scale);
+    if(daily)everyday(ctx,body,head,bottom);else doll(ctx,body,head);
+    ctx.restore();
     if(state.friend){
       const pw=Math.min(size*.285,w*.285), px=Math.max(pw*.56,center-size*.398);
       shadow(ctx,px,feet+size*.007,pw*.58,pw*.125);
@@ -143,12 +215,13 @@
     const top=$('header').getBoundingClientRect().bottom+3;
     const base=height-$('#tools').getBoundingClientRect().top+13;
     layout=paint(stage.getContext('2d'),width,height,top,base);
-    stage.setAttribute('aria-label',[looks[state.dress].name,looks[state.hair].hair,places[state.room],pals[state.friend]].join('，'));
+    const clothes=daily?[outfits[state.top].top,outfits[state.bottom].bottom]:[looks[state.dress].name];
+    stage.setAttribute('aria-label',[...clothes,wardrobe()[state.hair].hair,places[state.room],pals[state.friend]].join('，'));
     $('#undo').disabled=!history.length;
   }
 
   function preview(c,id) {
-    const ctx=c.getContext('2d'),l=looks[id];
+    const ctx=c.getContext('2d'),l=wardrobe()[id];
     ctx.imageSmoothingQuality='high';
     if(tab==='room') {
       ctx.beginPath();ctx.roundRect(8,18,284,260,30);ctx.clip();backdrop(ctx,id,300,300);
@@ -157,6 +230,13 @@
       else{
         ctx.strokeStyle='#a8799b';ctx.lineWidth=10;ctx.beginPath();ctx.arc(150,150,82,0,2*Math.PI);ctx.moveTo(92,92);ctx.lineTo(208,208);ctx.stroke();
       }
+    } else if(daily){
+      const [zoom,offset]={set:[.28,8+.28*l.y],hair:[.69,244],top:[.84,45],bottom:[.47,18-.47*(l.waistY-l.y)]}[tab];
+      ctx.translate(150,offset);ctx.scale(zoom,zoom);
+      if(tab==='top'){
+        ctx.beginPath();ctx.roundRect(-177,9,354,l.waistY-l.y+11,36);ctx.clip();
+      }
+      dailyPiece(ctx,l,tab);
     } else {
       const factor=tab==='hair'?.68:tab==='dress'?.346:.28;
       ctx.translate(150,tab==='hair'?224:tab==='dress'?27:8+factor*l.y);
@@ -169,6 +249,7 @@
     }
   }
   function current(){
+    if(daily&&tab==='set')return state.top===state.bottom&&state.hair===state.top?state.top:-1;
     return tab==='set'?(state.hair===state.dress?state.dress:-1):state[tab];
   }
   function mark(reveal=false) {
@@ -181,13 +262,13 @@
   function openTab(key) {
     tab=key;
     for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.key===key);
-    const names=tab==='room'?places:tab==='friend'?pals:looks.map(l=>tab==='hair'?l.hair:l.name);
+    const names=tab==='room'?places:tab==='friend'?pals:wardrobe().map(l=>l[tab]||l.name);
     rack.replaceChildren();
     names.forEach((label,i)=>{
       const b=document.createElement('button'), c=document.createElement('canvas');
       b.dataset.index=i;b.setAttribute('aria-label',label);
       c.width=c.height=300;c.setAttribute('aria-hidden','true');
-      if(tab!=='room'&&tab!=='friend')b.style.setProperty('--wash',looks[i].wash);
+      if(tab!=='room'&&tab!=='friend')b.style.setProperty('--wash',wardrobe()[i].wash);
       b.append(c,label);rack.append(b);
       if(ready) preview(c,i);
     });
@@ -239,7 +320,7 @@
         sparkle(ctx,x,y,step===0?11:2+depth*1.6,phase);
       }
     }
-    if(state.hair===7){
+    if(sleepy()){
       ctx.fillStyle='#fff';ctx.shadowColor='#755097';ctx.font='bold '+Math.max(16,layout.size*.043)+'px Georgia';
       for(let i=0;i<3;i++){
         const t=(now/2600+i/3)%1;ctx.globalAlpha=Math.sin(t*Math.PI);
@@ -263,19 +344,37 @@
     enchantedAt=performance.now();
     state=next;render();mark(true);
     spray(layout.cx,layout.cy+layout.size*.25);
-    if(state.hair===7)chime([218,176,226],.37);
+    if(sleepy())chime([218,176,226],.37);
     else chime([523,659,784,1046]);
   }
-  for(const [key,label] of Object.entries(tabs)){
-    const btn=document.createElement('button');
-    btn.dataset.key=key;btn.innerHTML=icon(key)+label;btn.setAttribute('aria-label',label);
-    btn.onclick=()=>{if(ready){openTab(key);chime([659])}};
-    $('nav').append(btn);
+  function buildTabs(){
+    $('nav').replaceChildren();
+    for(const [key,label] of Object.entries(daily?dailyTabs:tabs)){
+      const btn=document.createElement('button');
+      btn.dataset.key=key;btn.innerHTML=icon(key)+label;btn.setAttribute('aria-label',label);
+      btn.onclick=()=>{if(ready){openTab(key);chime([659])}};
+      $('nav').append(btn);
+    }
+  }
+  buildTabs();
+  for(const button of $('#closets').children){
+    const mode=button.dataset.mode;
+    button.insertAdjacentHTML('afterbegin',icon(mode==='daily'?'top':'set'));
+    button.onclick=()=>{
+      if(!ready||daily===(mode==='daily'))return;
+      Object.assign(daily?closets.daily:closets.royal,{state,tab});
+      daily=mode==='daily';
+      ({state,tab,history}=closets[mode]);
+      $('aside').classList.toggle('daily',daily);
+      for(const b of $('#closets').children)b.setAttribute('aria-pressed',b===button);
+      buildTabs();openTab(tab);change(state);
+    };
   }
   rack.onclick=e=>{
     const btn=e.target.closest('button');if(!btn||!ready)return;
     const i=Number(btn.dataset.index);
-    if(tab==='set')change({...state,dress:i,hair:i,room:looks[i].room});
+    if(daily&&tab==='set')change({...state,top:i,bottom:i,hair:i,room:outfits[i].room});
+    else if(tab==='set')change({...state,dress:i,hair:i,room:looks[i].room});
     else change({...state,[tab]:i});
   };
   $('#studio').onclick=e=>{
@@ -290,6 +389,7 @@
   $('#undo').onclick=()=>{if(history.length)change(history.pop(),true)};
   $('#shuffle').onclick=()=>{
     const pick=n=>Math.floor(Math.random()*n);
+    if(daily)return change({top:(state.top+1+pick(outfits.length-1))%outfits.length,bottom:pick(outfits.length),hair:pick(outfits.length),room:pick(places.length),friend:pick(pals.length)});
     change({dress:(state.dress+1+pick(looks.length-1))%looks.length,hair:pick(looks.length),room:pick(places.length),friend:pick(pals.length)});
   };
   $('#burst').onclick=()=>{
@@ -328,14 +428,14 @@
   });
   new ResizeObserver(render).observe(stage);
   async function load() {
-    const sheets=new Set(['rose','palace',...looks.map(l=>l.sheet),'friends','seas']);
+    const sheets=new Set(['rose','palace',...looks.map(l=>l.sheet),'friends','seas',...outfits.map(l=>l.sheet),'town']);
     try {
       await Promise.all([...sheets].map(async name=>{
         const pic=new Image();pic.src=asset(name);
         await pic.decode();images[name]=pic;
         if((name==='rose'||name==='palace')&&images.rose&&images.palace){
           render();
-          $('#status').textContent='正在准备其他礼服…';
+          $('#status').textContent='正在整理衣柜…';
         }
       }));
       ready=true;$('#status').textContent='';render();openTab('set');

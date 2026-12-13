@@ -108,3 +108,32 @@ html,body{overflow:hidden;scrollbar-width:none}
   h1{font-size:15px}
   header button{font-size:11px}
 }
+
+/* 衣柜切换与分类各占一行，避免横向滚动隐藏入口。 */
+#closets{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:clamp(9px,2vh,22px) var(--edge) 10px;padding:4px;background:#eed7df99;border-radius:32px;box-shadow:inset 0 1px 3px #86407428;border:1px solid #dfbd9f}
+#closets button{font-size:clamp(15px,1.4vw,22px);height:clamp(44px,5.7vh,62px);border-radius:32px;color:#875072;white-space:nowrap}
+#closets button[aria-pressed=true]{background:linear-gradient(140deg,#a45693,#71376e);color:#fff5de;box-shadow:0 2px 5px #7a355445,inset 0 0 0 2px #ffd586}
+aside.daily{background:linear-gradient(140deg,#fffbea,#e3f9f3 52%,#dfedff);color:#2d515e}
+.daily #closets{background:#bcded955;border-color:#abd4ca}
+.daily #closets button:not([aria-pressed=true]),.daily nav button:not([aria-pressed=true]),.daily nav button:not([aria-pressed=true]) svg{color:#336269}
+.daily #closets button[aria-pressed=true],.daily nav button[aria-pressed=true]{background:linear-gradient(140deg,#25847e,#245973);color:#fff}
+.daily nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.daily #rack button[aria-pressed=true]{border-color:#247873;box-shadow:0 3px 0 #368e824a,inset 0 0 0 2px #3b998f,inset 0 0 0 4px #ffe4a3;color:#125e60}
+.daily #rack button[aria-pressed=true]:after{background:linear-gradient(#4aac99,#236563)}
+@media(max-width:680px) and (orientation:portrait),(max-height:540px) and (orientation:landscape){
+  #closets{margin:0 9px 5px;padding:2px}
+  #closets button{height:40px;font-size:14px}
+  .daily nav button{flex-direction:column;gap:1px;font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #closets{margin-top:4px}
+  .daily nav{gap:0}
+  .daily nav svg{width:1.6em;height:1.6em}
+  #rack button{font-size:11px}
+}
+@media(max-height:650px) and (orientation:portrait){
+  #rack canvas{max-height:11.5dvh}
+  #tools button{height:39px}
+  #tools{bottom:8px}
+  aside{padding-top:4px}
+}

@@ -8,7 +8,7 @@
   <title>星愿公主 · 电影换装屋</title>
   <link rel="preload" as="image" href="art/rose.webp">
   <link rel="preload" as="image" href="art/palace.webp">
-  <link rel="stylesheet" href="film.css?v=13b">
+  <link rel="stylesheet" href="film.css?v=13c">
 </head>
 <body>
   <main>
@@ -37,7 +37,10 @@
       <p id="status" role="status">正在打开衣橱…</p>
     </section>
     <aside>
-      <h2><i></i>魔法衣橱<i></i></h2>
+      <div id="closets" role="group" aria-label="切换衣柜">
+        <button data-mode="royal" aria-pressed="true">公主套装</button>
+        <button data-mode="daily" aria-pressed="false">日常衣柜</button>
+      </div>
       <nav aria-label="衣橱分类"></nav>
       <div id="rack" aria-label="可选装扮"></div>
     </aside>
@@ -47,6 +50,6 @@
     <img id="print" alt="换装纪念照">
     <div><button id="back">继续换装</button><a id="save" download="星愿公主.png">保存图片</a></div>
   </dialog>
-  <script src="film.js?v=13b"></script>
+  <script src="film.js?v=13c"></script>
 </body>
 </html>
